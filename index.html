@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BitMatch: free camera card offloading for Mac</title>
-  <meta name="description" content="BitMatch copies camera cards to several drives at once, reads every copy back and checks it against the card. Free and open source for Mac. An alternative to ShotPut Pro, Silverstack, and Hedge.">
+  <title>BitMatch: free camera card offloading for Mac, iPhone and iPad</title>
+  <meta name="description" content="BitMatch copies camera cards to several drives at once, reads every copy back and checks it against the card. Free and open source for Mac, with an early alpha for iPhone and iPad. An alternative to ShotPut Pro, Silverstack, and Hedge.">
   <link rel="canonical" href="https://bitmatchapp.github.io/">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BitMatch: camera card offloads. Safe, fast, verified, free.">
-  <meta property="og:description" content="Free, open-source camera card offloading for Mac. Copy to several drives and verify every file with SHA-256.">
+  <meta property="og:description" content="Free, open-source camera card offloading for Mac, with an early alpha for iPhone and iPad. Copy to several drives and verify every file with SHA-256.">
   <meta property="og:url" content="https://bitmatchapp.github.io/">
   <meta property="og:image" content="https://bitmatchapp.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1B2024" media="(prefers-color-scheme: dark)">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"BitMatch","operatingSystem":"macOS 15.5 or newer","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Copies camera cards to several drives, verifies every file with SHA-256, and tells you when the card is safe to erase.","url":"https://bitmatchapp.github.io/","downloadUrl":"https://github.com/BitmatchApp/Bitmatch/releases/latest","license":"https://opensource.org/licenses/MIT"}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"BitMatch","operatingSystem":"macOS 15.5 or newer; iOS and iPadOS 18.5 or newer (alpha)","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Copies camera cards to several drives, verifies every file with SHA-256, and tells you when the card is safe to erase.","url":"https://bitmatchapp.github.io/","downloadUrl":"https://github.com/BitmatchApp/Bitmatch/releases/latest","license":"https://opensource.org/licenses/MIT"}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,6 +108,14 @@
     .source svg { width: 18px; height: 18px; }
     .source small { color: var(--muted); font-weight: 500; font-size: 14px; }
     .needs { color: var(--muted); font-size: 15px; margin-top: 16px; }
+    .also { font-size: 15px; margin: 6px 0 0; }
+    .also a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
+    .also a:hover { border-color: var(--muted); }
+    .alpha {
+      display: inline-block; vertical-align: middle; margin-right: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--green); border: 1px solid currentColor; border-radius: 999px; padding: 2px 9px;
+    }
 
     .art { display: flex; justify-content: center; }
     .tile {
@@ -150,7 +158,18 @@
     .finish p { color: var(--muted); margin: 0 0 14px; max-width: 32em; }
     .finish-shot { margin: 0; min-width: 0; }
     .finish-shot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 40px rgba(20,30,40,.25)); }
-    .hero > *, .finish > * { min-width: 0; }
+    .hero > *, .finish > *, .mobile > * { min-width: 0; }
+
+    .mobile { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; padding: 72px 0; border-top: 1px solid var(--line); }
+    .mobile h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.025em; margin: 14px 0 18px; font-weight: 600; }
+    .mobile p { color: var(--muted); margin: 0 0 14px; max-width: 32em; }
+    .mobile .actions { margin-top: 26px; }
+    .mobile-shot { margin: 0; display: flex; justify-content: center; }
+    .mobile-shot img {
+      display: block; width: min(280px, 64vw); height: auto;
+      border-radius: 38px; border: 8px solid var(--tile);
+      box-shadow: 0 28px 50px -20px rgba(20,30,40,.4);
+    }
 
     .install { padding: 72px 0; border-top: 1px solid var(--line); }
     .install h2 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -0.025em; margin: 0 0 26px; font-weight: 600; }
@@ -173,7 +192,7 @@
     footer .links a { margin-right: 20px; }
 
     @media (max-width: 820px) {
-      .hero, .finish { grid-template-columns: 1fr; gap: 40px; }
+      .hero, .finish, .mobile { grid-template-columns: 1fr; gap: 40px; }
       .art { order: -1; }
       .points { grid-template-columns: 1fr; gap: 30px; }
       nav a:not(:last-child) { display: none; }
@@ -210,6 +229,7 @@
             </a>
           </div>
           <p class="needs">Needs macOS 15.5 or newer. Runs on Apple silicon and Intel Macs.</p>
+          <p class="also"><span class="alpha">Alpha</span><a href="#mobile">Now on iPhone and iPad, through TestFlight</a></p>
         </div>
         <div class="art" aria-hidden="true">
           <div>
@@ -276,6 +296,20 @@
         <figure class="finish-shot"><img src="assets/mac-safe.png" width="1740" height="450" alt="The transfer list: CardA is safe to erase with an Eject button, CardB is copying, CardC is waiting"></figure>
       </section>
 
+      <section class="mobile" id="mobile">
+        <figure class="mobile-shot"><img src="assets/iphone.png" width="644" height="1400" alt="BitMatch on iPhone: choose a card, choose a folder on each backup drive, then start"></figure>
+        <div>
+          <span class="alpha">Alpha</span>
+          <h2>Now on iPhone and iPad.</h2>
+          <p>Back up a card without a laptop. Plug a card reader and a drive into your iPad or iPhone, pick them from Files, and BitMatch copies and verifies the way it does on the Mac.</p>
+          <p>This is an alpha build, and it has had far less testing than the Mac app. Try it with test footage or cards you've already backed up before you take it on a shoot, and <a href="https://github.com/BitmatchApp/Bitmatch/issues">tell us what breaks</a>.</p>
+          <div class="actions">
+            <a class="download" href="https://testflight.apple.com/join/eYvCADyn">Join the TestFlight alpha</a>
+          </div>
+          <p class="needs">Needs iOS or iPadOS 18.5 or newer, and Apple's free TestFlight app.</p>
+        </div>
+      </section>
+
       <section class="install" id="install">
         <h2>Get BitMatch</h2>
         <div class="install-row">
@@ -286,6 +320,7 @@
           <span class="brew"><code id="brew">brew install --cask bitmatchapp/tap/bitmatch</code><button type="button" id="copy">Copy</button></span>
         </div>
         <p class="fine">Signed and notarized by Apple, and it updates itself from inside the app. The first time you use a drive, BitMatch asks once for permission to use your drives. It's beta software from a one-person project: try it with files you don't need first, and keep the card until every drive finishes.</p>
+        <p class="fine">On iPhone or iPad? <a href="https://testflight.apple.com/join/eYvCADyn">Join the TestFlight alpha</a>. It's an early build, so test before you trust it.</p>
       </section>
     </main>
 
