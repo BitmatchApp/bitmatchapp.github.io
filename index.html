@@ -98,6 +98,11 @@
       font-weight: 600; font-size: 17px; text-decoration: none;
     }
     .download svg { width: 18px; height: 18px; }
+    .download.ios { background: linear-gradient(90deg, #2fbf78, #2f9fc4 60%, #3f7fe8); color: #fff; }
+    .download .tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.7); border-radius: 999px; padding: 1px 7px;
+    }
     .source {
       display: inline-flex; align-items: center; gap: 10px;
       border: 1px solid var(--line); color: var(--ink);
@@ -228,13 +233,16 @@
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Download for Mac
             </a>
+            <a class="download ios" href="https://testflight.apple.com/join/eYvCADyn">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Get it for iPhone and iPad <span class="tag">Alpha</span>
+            </a>
             <a class="source" href="https://github.com/BitmatchApp/Bitmatch">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
               GitHub <small>Open source</small>
             </a>
           </div>
-          <p class="needs">Needs macOS 15.5 or newer. Runs on Apple silicon and Intel Macs.</p>
-          <p class="also"><span class="alpha">Alpha</span><a href="#mobile">Now on iPhone and iPad</a><a class="tf" href="https://testflight.apple.com/join/eYvCADyn">Get it on TestFlight</a></p>
+          <p class="needs">Mac: macOS 15.5 or newer, Apple silicon and Intel.<br>iPhone and iPad: an early alpha through TestFlight, iOS 18.5 or newer. <a href="#mobile">Read this first</a>.</p>
         </div>
         <div class="art" aria-hidden="true">
           <div>
@@ -309,7 +317,7 @@
           <p>Back up a card without a laptop. Plug a card reader and a drive into your iPad or iPhone, pick them from Files, and BitMatch copies and verifies the way it does on the Mac.</p>
           <p>This is an alpha build, and it has had far less testing than the Mac app. Try it with test footage or cards you've already backed up before you take it on a shoot, and <a href="https://github.com/BitmatchApp/Bitmatch/issues">tell us what breaks</a>.</p>
           <div class="actions">
-            <a class="download" href="https://testflight.apple.com/join/eYvCADyn">Join the TestFlight alpha</a>
+            <a class="download ios" href="https://testflight.apple.com/join/eYvCADyn">Join the TestFlight alpha</a>
           </div>
           <p class="needs">Needs iOS or iPadOS 18.5 or newer, and Apple's free TestFlight app.</p>
         </div>
@@ -322,10 +330,14 @@
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download for Mac
           </a>
+          <a class="download ios" href="https://testflight.apple.com/join/eYvCADyn">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Get it for iPhone and iPad <span class="tag">Alpha</span>
+          </a>
           <span class="brew"><code id="brew">brew install --cask bitmatchapp/tap/bitmatch</code><button type="button" id="copy">Copy</button></span>
         </div>
         <p class="fine">Signed and notarized by Apple, and it updates itself from inside the app. The first time you use a drive, BitMatch asks once for permission to use your drives. It's beta software from a one-person project: try it with files you don't need first, and keep the card until every drive finishes.</p>
-        <p class="fine">On iPhone or iPad? <a href="https://testflight.apple.com/join/eYvCADyn">Join the TestFlight alpha</a>. It's an early build, so test before you trust it.</p>
+        <p class="fine">The iPhone and iPad app is an alpha on TestFlight. It's an early build, so test before you trust it.</p>
       </section>
     </main>
 
