@@ -108,7 +108,12 @@
     .source svg { width: 18px; height: 18px; }
     .source small { color: var(--muted); font-weight: 500; font-size: 14px; }
     .needs { color: var(--muted); font-size: 15px; margin-top: 16px; }
-    .also { font-size: 15px; margin: 6px 0 0; }
+    .also { font-size: 15px; margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .also .alpha { margin-right: 0; }
+    .also a.tf {
+      border: 1px solid var(--line); border-radius: 10px; padding: 9px 16px;
+      font-size: 15px; font-weight: 600;
+    }
     .also a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
     .also a:hover { border-color: var(--muted); }
     .alpha {
@@ -229,7 +234,7 @@
             </a>
           </div>
           <p class="needs">Needs macOS 15.5 or newer. Runs on Apple silicon and Intel Macs.</p>
-          <p class="also"><span class="alpha">Alpha</span><a href="#mobile">Now on iPhone and iPad, through TestFlight</a></p>
+          <p class="also"><span class="alpha">Alpha</span><a href="#mobile">Now on iPhone and iPad</a><a class="tf" href="https://testflight.apple.com/join/eYvCADyn">Get it on TestFlight</a></p>
         </div>
         <div class="art" aria-hidden="true">
           <div>
