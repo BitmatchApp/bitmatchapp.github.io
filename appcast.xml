@@ -5,6 +5,15 @@
     <link>https://bitmatchapp.github.io/</link>
     <description>BitMatch release updates</description>
     <item>
+      <title>Version 0.2.18</title>
+      <sparkle:version>29</sparkle:version>
+      <sparkle:shortVersionString>0.2.18</sparkle:shortVersionString>
+      <pubDate>Tue, 08 Dec 2026 05:09:27 +0000</pubDate>
+      <sparkle:releaseNotesLink>https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.2.18</sparkle:releaseNotesLink>
+      <sparkle:minimumSystemVersion>15.5</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.2.18/BitMatch-0.2.18.dmg" sparkle:edSignature="WEbLPUlcnoT47XsVl98Pdg93dnCjo/7uvkZxnuhwyjlr0YR7tXUXjRXfT6wpbOP8tJGPgJBnkUfJYSGe9a+4Dg==" length="11859298" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 0.2.17</title>
       <sparkle:version>28</sparkle:version>
       <sparkle:shortVersionString>0.2.17</sparkle:shortVersionString>
