@@ -8,8 +8,18 @@
       <title>Version 0.2.19</title>
       <sparkle:version>32</sparkle:version>
       <sparkle:shortVersionString>0.2.19</sparkle:shortVersionString>
-      <pubDate>Wed, 09 Dec 2026 18:00:21 +0000</pubDate>
-      <sparkle:releaseNotesLink>https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.2.19</sparkle:releaseNotesLink>
+      <pubDate>Wed, 09 Dec 2026 18:17:31 +0000</pubDate>
+      <description>&lt;div style="font: -apple-system-body; font-family: -apple-system, sans-serif; padding: 4px 8px;"&gt;&lt;p dir="auto"&gt;BitMatch 0.2.19 is a small Mac update, and it brings news for iPhone and iPad.&lt;/p&gt;
+&lt;p dir="auto"&gt;&lt;strong&gt;On the Mac&lt;/strong&gt;&lt;/p&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;After a card fails, opening it to review now lets you start the next transfer. Start used to stay off until the card was skipped, removed or retried. Nothing starts by itself, and the card stays listed as failed.&lt;/li&gt;
+&lt;li&gt;Check against another folder no longer reports "Folders match" for two folders with no files to compare, and it lists links and special files as not compared instead of leaving them out. Card transfers were not affected.&lt;/li&gt;
+&lt;li&gt;Check reads an ASC MHL history that carries a top-level &lt;code class="notranslate"&gt;&amp;lt;metadata&amp;gt;&lt;/code&gt; block, which other tools write. It used to report the whole history as unsupported.&lt;/li&gt;
+&lt;li&gt;Transfer details sits above the camera label in Advanced.&lt;/li&gt;
+&lt;li&gt;The welcome note appears once more, with the iPhone and iPad news below.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p dir="auto"&gt;&lt;strong&gt;For iPhone and iPad:&lt;/strong&gt; an alpha build is on &lt;a href="https://testflight.apple.com/join/eYvCADyn" rel="nofollow"&gt;TestFlight&lt;/a&gt;. The current build is 0.2.18 (31). It replaces the first build, which could not copy to exFAT or FAT drives, and it tidies the Setup screen. It has had far less testing than the Mac app, so try it with footage you've already backed up before you take it on a shoot. Details: &lt;a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="11506770" data-permission-text="Title is private" data-url="https://github.com/BitmatchApp/Bitmatch/discussions/99" data-hovercard-type="discussion" data-hovercard-url="/BitmatchApp/Bitmatch/discussions/99/hovercard" href="https://github.com/BitmatchApp/Bitmatch/discussions/99"&gt;#99&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</description>
+      <sparkle:fullReleaseNotesLink>https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.2.19</sparkle:fullReleaseNotesLink>
       <sparkle:minimumSystemVersion>15.5</sparkle:minimumSystemVersion>
       <enclosure url="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.2.19/BitMatch-0.2.19.dmg" sparkle:edSignature="FoU1mJt5FcesjASzDxN8a2IqPS+IdbCogncFkRczXEx08zeElyFmb+iuAY/GUAchxB7voisNwGi5IsgxFtxcDw==" length="11895504" type="application/octet-stream" />
     </item>
