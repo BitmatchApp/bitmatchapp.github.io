@@ -5,6 +5,31 @@
     <link>https://bitmatchapp.github.io/</link>
     <description>BitMatch release updates</description>
     <item>
+      <title>Version 0.3.0</title>
+      <sparkle:version>35</sparkle:version>
+      <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+      <pubDate>Sat, 12 Dec 2026 19:29:58 +0000</pubDate>
+      <description>&lt;div style="font: -apple-system-body; font-family: -apple-system, sans-serif; padding: 4px 8px;"&gt;&lt;h2 dir="auto"&gt;ParaShoot on the Mac&lt;/h2&gt;
+&lt;p dir="auto"&gt;Open &lt;strong&gt;BitMatch → Set Up ParaShoot…&lt;/strong&gt; to check the running app and its request channel. Set your backup destinations in &lt;a href="https://ottomatic.io/o/parashoot/" rel="nofollow"&gt;ParaShoot&lt;/a&gt;, turn off Prep Mode, then choose &lt;strong&gt;Send to ParaShoot&lt;/strong&gt; in BitMatch. This optional action replaces automatic ejection. It stays off unless you enable it.&lt;/p&gt;
+&lt;p dir="auto"&gt;After an eligible whole card verifies, BitMatch leaves it mounted and sends one request. Check the card and backups in ParaShoot before you confirm anything. Quick copies, subfolders and cards still needed by the queue do not trigger a request. A sent request does not confirm an erase.&lt;/p&gt;
+&lt;p dir="auto"&gt;&lt;strong&gt;Try a spare card first.&lt;/strong&gt; This release was checked with the signed ParaShoot application identity and a disposable receiver. The physical card confirmation workflow still needs field testing. &lt;a href="https://github.com/BitmatchApp/Bitmatch/blob/v0.3.0/docs/GUIDE.md#parashoot-on-mac"&gt;Read the setup and safety checks&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 dir="auto"&gt;Remote on iPad and iPhone&lt;/h2&gt;
+&lt;p dir="auto"&gt;Open &lt;strong&gt;Settings → Remote&lt;/strong&gt; on the Mac, pair the device over the local network, then manage transfers, progress, queue and reports while the Mac window stays closed. Keep BitMatch running in the menu bar. Reconnecting never repeats Start automatically.&lt;/p&gt;
+&lt;p dir="auto"&gt;The companion is available through &lt;a href="https://testflight.apple.com/join/eYvCADyn" rel="nofollow"&gt;public TestFlight&lt;/a&gt;. Remote needs version 0.3.0 or later on both devices. Keep Wi-Fi available. A charging cable alone does not establish a Remote connection.&lt;/p&gt;
+&lt;h2 dir="auto"&gt;Safer copies and recovery&lt;/h2&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;Cards with the same name get distinct backup folders. Retries check the original folder identity.&lt;/li&gt;
+&lt;li&gt;Queue highlights interrupted attempts and tells you which folders need access before a retry.&lt;/li&gt;
+&lt;li&gt;A verified subfolder on a recognized card reports &lt;strong&gt;Selected files verified&lt;/strong&gt;. Keep the card until you have checked the entire volume.&lt;/li&gt;
+&lt;li&gt;Fixed missing Settings labels in light mode on iPhone and iPad.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 dir="auto"&gt;Install&lt;/h2&gt;
+&lt;p dir="auto"&gt;Download the signed, notarized disk image below. Open it and drag BitMatch into Applications. Requires macOS 15.5 or later on Intel or Apple silicon.&lt;/p&gt;&lt;/div&gt;</description>
+      <sparkle:fullReleaseNotesLink>https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.3.0</sparkle:fullReleaseNotesLink>
+      <sparkle:minimumSystemVersion>15.5</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.0/BitMatch-0.3.0.dmg" sparkle:edSignature="7Yg02mbNv/ZeUg29ZXF9MugvjP0rFkYMyGmK5+xwyUzf+fljfG4F/ze+RAn/65s66C6glm+b7Es0Iksk3xG6AQ==" length="12737983" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 0.2.19</title>
       <sparkle:version>32</sparkle:version>
       <sparkle:shortVersionString>0.2.19</sparkle:shortVersionString>
