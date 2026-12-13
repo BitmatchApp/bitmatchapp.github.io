@@ -67,6 +67,19 @@ nav a:hover, footer a:hover { color: var(--mint); }
   isolation: isolate;
 }
 .intro { z-index: 1; }
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .38em;
+  margin-bottom: .55rem;
+  color: var(--mint);
+  font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+  font-weight: 620;
+  letter-spacing: -.02em;
+}
+.source-link svg { width: .9em; height: .9em; }
+.source-link:hover { text-decoration: underline; text-underline-offset: .22em; }
 h1 {
   font-size: min(5.35vw, 4.68rem);
   line-height: 1.025;
@@ -128,7 +141,6 @@ h1 {
 .testflight small, .testflight svg { color: #c6e6ff; }
 .testflight:hover { background: #24517b; border-color: #aeceff; }
 .testflight:active { background: #103252; }
-.cost { font-size: .9rem; color: var(--mist); margin-top: .9rem; }
 /* The arc follows the blue-to-green verification ring on the app icon. */
 .product { position: relative; padding: 0 10% 8% 0; }
 .lens {
@@ -331,13 +343,12 @@ footer a { display: inline-flex; align-items: center; color: var(--mist); font-s
   nav a { font-size: .9rem; }
   .github { gap: .36rem; }
   .github svg { width: 1.1rem; }
-  .hero { padding-block: 3.2rem 4rem; gap: 2.05rem; }
+  .hero { padding-block: 1.85rem 4rem; gap: 2.7rem; }
   .lead { font-size: 1.025rem; line-height: 1.5; max-width: 21em; }
   .install { gap: .55rem; margin-top: 1.6rem; }
   .download, .testflight { font-size: clamp(.81rem, 3.57vw, 1rem); gap: .42em; min-height: 3.8rem; padding: .62rem .22rem; }
   .install svg { width: 1.45em; }
   .install small { font-size: .84em; }
-  .cost { font-size: .82rem; margin-top: .8rem; }
   .product { padding-right: 13%; padding-bottom: 11%; }
   .phone { width: 30%; }
   .details { padding-block: 2.35rem; }
