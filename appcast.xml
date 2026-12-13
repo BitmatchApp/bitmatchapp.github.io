@@ -5,6 +5,26 @@
     <link>https://bitmatchapp.github.io/</link>
     <description>BitMatch release updates</description>
     <item>
+      <title>Version 0.3.1</title>
+      <sparkle:version>36</sparkle:version>
+      <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
+      <pubDate>Sun, 13 Dec 2026 16:11:49 +0000</pubDate>
+      <description>&lt;div style="font: -apple-system-body; font-family: -apple-system, sans-serif; padding: 4px 8px;"&gt;&lt;h2 dir="auto"&gt;BitMatch 0.3.1&lt;/h2&gt;
+&lt;p dir="auto"&gt;BitMatch now flags transfers that go quiet, explains when you need a fresh backup folder, and can recover readable History entries after archiving a damaged journal.&lt;/p&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;&lt;strong&gt;Drive connections on Mac&lt;/strong&gt; shows the reported link speed and warns about shared USB bandwidth when available. Expand a running transfer to see which backup has slowed down.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reconnect and retry&lt;/strong&gt; after restoring access to a missing folder. BitMatch protects existing files and keeps nested camera folders in place when copying again.&lt;/li&gt;
+&lt;li&gt;SHA-256 manifests now pass strict checksum-file parsing without a blank-line warning.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Remote on iPhone and iPad&lt;/strong&gt; is alongside Copy &amp;amp; Verify, Check and Master Report. On narrower screens, tap the current task name. A paired controller can reopen in Remote and reconnect to your Mac.&lt;/li&gt;
+&lt;li&gt;Look for the new folded checkmark icon on all three platforms.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p dir="auto"&gt;&lt;a href="https://testflight.apple.com/join/eYvCADyn" rel="nofollow"&gt;Get the iPhone and iPad beta on TestFlight&lt;/a&gt; · &lt;a href="https://github.com/BitmatchApp/Bitmatch/blob/v0.3.1/docs/GUIDE.md"&gt;Read the user guide&lt;/a&gt;&lt;/p&gt;
+&lt;p dir="auto"&gt;A wired connection can be Ethernet or a working USB network. Charging alone does not confirm a connection. Check the link in Remote before a job. If a transfer stops or has exceptions, keep the card and review History before reusing it.&lt;/p&gt;&lt;/div&gt;</description>
+      <sparkle:fullReleaseNotesLink>https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.3.1</sparkle:fullReleaseNotesLink>
+      <sparkle:minimumSystemVersion>15.5</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.1/BitMatch-0.3.1.dmg" sparkle:edSignature="umUDh9jxRUxAQldME+OPyakkyuv9D8LWmZdXRO1xI4F0ASjlhIomECYCjNwf0AvtlU0DsByGBVX8YHcPLKP3Ag==" length="14168952" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 0.3.0</title>
       <sparkle:version>35</sparkle:version>
       <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
