@@ -5,6 +5,33 @@
     <link>https://bitmatchapp.github.io/</link>
     <description>BitMatch release updates</description>
     <item>
+      <title>Version 0.3.2</title>
+      <sparkle:version>38</sparkle:version>
+      <sparkle:shortVersionString>0.3.2</sparkle:shortVersionString>
+      <pubDate>Mon, 14 Dec 2026 19:27:05 +0000</pubDate>
+      <description>&lt;div style="font: -apple-system-body; font-family: -apple-system, sans-serif; padding: 4px 8px;"&gt;&lt;p dir="auto"&gt;Hey everyone, sorry for all the updates this past week. Some of you had barely installed one before I put out the next.&lt;/p&gt;
+&lt;p dir="auto"&gt;I’ve spent most of the week going back and forth between the Mac, iPad and iPhone, testing with real cards and drives and running a ton of simulated transfers. Today I pulled a USB stick halfway through a copy to see exactly what I’d be left with.&lt;/p&gt;
+&lt;p dir="auto"&gt;The other drive finished and checked out. When I plugged the stick back in and hit Retry, BitMatch flagged the half-written file and left it alone. I picked an empty folder, copied again and checked both backups against the card.&lt;/p&gt;
+&lt;p dir="auto"&gt;One of my favorite changes is much smaller. If somebody hands me another card halfway through a transfer, I want the button I just pressed to be right where I left it. So now the setup stays put while the queue fills in below it.&lt;/p&gt;
+&lt;p dir="auto"&gt;I’m really happy with where this landed. Barring bug fixes, I’m planning to give this one a few weeks to settle in.&lt;/p&gt;
+&lt;p dir="auto"&gt;If you &lt;a href="https://github.com/BitmatchApp/Bitmatch/issues"&gt;hit a bug&lt;/a&gt; or &lt;a href="https://github.com/BitmatchApp/Bitmatch/discussions"&gt;want something tweaked&lt;/a&gt;, please let me know. A screenshot and a sentence about what you were trying to do help a ton.&lt;/p&gt;
+&lt;p dir="auto"&gt;Thanks for putting BitMatch through its paces with me.&lt;/p&gt;
+&lt;p dir="auto"&gt;Mike&lt;/p&gt;
+&lt;h2 dir="auto"&gt;What changed&lt;/h2&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;The Mac Dock keeps a warning visible if a different card with the same name verifies. Ejecting a verified card leaves a record of what was checked without granting fresh erase clearance.&lt;/li&gt;
+&lt;li&gt;History keeps the original checksum warning if an automatic re-copy stops. An incomplete report tells you what still needs checking.&lt;/li&gt;
+&lt;li&gt;On iPhone and iPad, tap the progress bar to see the queue. On iPhone, tap the title to switch tasks. On iPad, try the full-screen cart display in Remote.&lt;/li&gt;
+&lt;li&gt;For projects, use the Mac or control it through Remote so BitMatch can check for separate backup drives. One-time transfers still work directly on iPhone and iPad.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 dir="auto"&gt;Installing&lt;/h2&gt;
+&lt;p dir="auto"&gt;Open the disk image and drag BitMatch into Applications. If you already have BitMatch, choose &lt;strong&gt;BitMatch → Check for Updates…&lt;/strong&gt;.&lt;/p&gt;
+&lt;p dir="auto"&gt;&lt;a href="https://testflight.apple.com/join/eYvCADyn" rel="nofollow"&gt;Join the iPhone and iPad TestFlight&lt;/a&gt; · &lt;a href="https://github.com/BitmatchApp/Bitmatch/blob/v0.3.2/docs/GUIDE.md"&gt;Read the guide&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</description>
+      <sparkle:fullReleaseNotesLink>https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.3.2</sparkle:fullReleaseNotesLink>
+      <sparkle:minimumSystemVersion>15.5</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.2/BitMatch-0.3.2.dmg" sparkle:edSignature="oLmf8MIdwlX2obt2S+hrFQWpLVJ0q6oX3FA64AfSgEefsLKrByx/X2GTJ640/zsw2kd/3YumehAZI6wyZChKAQ==" length="17108593" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 0.3.1</title>
       <sparkle:version>36</sparkle:version>
       <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
