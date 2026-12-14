@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://bitmatchapp.github.io/">
   <meta property="og:image" content="https://bitmatchapp.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#090e14">
+  <meta name="theme-color" content="#040d1b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,11 +29,14 @@
     "license": "https://opensource.org/licenses/MIT"
   }
   </script>
+  <meta property="og:image:alt" content="BitMatch copying a camera card to two backups on Mac.">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="landscape" aria-hidden="true"></div>
   <header class="wrap top">
     <a class="brand" href="./" aria-label="BitMatch home">
       <img src="assets/icon.png" width="54" height="54" alt="">
@@ -41,26 +44,21 @@
     </a>
     <nav aria-label="Main">
       <a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">Guide</a>
+      <a href="#faq">FAQ</a>
       <a class="changes" href="https://github.com/BitmatchApp/Bitmatch/blob/main/CHANGELOG.md">What’s new</a>
-      <a class="github" href="https://github.com/BitmatchApp/Bitmatch">
+      <a class="github" aria-label="GitHub" href="https://github.com/BitmatchApp/Bitmatch">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        GitHub
+        <span>GitHub</span>
       </a>
     </nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="intro">
-        <a class="source-link" href="https://github.com/BitmatchApp/Bitmatch" aria-label="Free and open source on GitHub">
-          Free and open source
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 16 16 4M5 4h11v11"/>
-          </svg>
-        </a>
-        <h1 id="headline">Bring every<br>take home.</h1>
-        <p class="lead">Back up footage and photos to multiple drives at once. By default, BitMatch checks each copy against your camera card, file by file.</p>
+        <h1 id="headline">Bring every take home.</h1>
+        <p class="lead">Back up your camera card to multiple drives at once. By default, BitMatch verifies every copy, file by file.</p>
         <div class="install" id="install">
-          <a class="download" data-version="0.3.0" href="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.0/BitMatch-0.3.0.dmg">
+          <a class="download" data-version="0.3.1" href="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.1/BitMatch-0.3.1.dmg">
             <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3v12m-5-5 5 5 5-5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>
             </svg>
@@ -72,32 +70,61 @@
               <rect x="14" y="9" width="10" height="15" rx="2.2"/>
               <path d="M18 21h2"/>
             </svg>
-            <span>Join TestFlight<small>iPhone &amp; iPad · Alpha</small></span>
+            <span>Join TestFlight<small>iPhone &amp; iPad</small></span>
           </a>
         </div>
+        <a class="source-link" href="https://github.com/BitmatchApp/Bitmatch">Free and open source</a>
       </div>
-      <figure class="product">
-        <div class="lens" aria-hidden="true"></div>
-        <a class="screen" href="assets/mac.png" aria-label="Enlarge the BitMatch Mac screenshot">
-          <img src="assets/mac.png" alt="BitMatch on Mac with one card finished, one copying and one waiting in the transfer queue." width="1800" height="1350" fetchpriority="high">
-        </a>
-        <a class="phone" href="assets/iphone.png" aria-label="Enlarge the BitMatch iPhone screenshot">
-          <img src="assets/iphone.png" alt="BitMatch on iPhone showing the card picker and Add a backup button." width="644" height="1400" fetchpriority="high">
-        </a>
-        <figcaption hidden>Copy &amp; Verify<br>Choose your camera card, add a folder on each backup drive and pick a verification mode.</figcaption>
-      </figure>
+      <div class="gallery">
+        <div class="switcher" role="group" aria-label="Preview BitMatch on a device" hidden>
+          <button type="button" data-device="mac" aria-controls="mac">
+            <svg width="21" height="18" viewBox="0 0 24 20" aria-hidden="true"><rect x="3" y="2.5" width="18" height="13" rx="2"/><path d="M1 17.5h22"/></svg>Mac
+          </button>
+          <button type="button" data-device="ipad" aria-controls="ipad">
+            <svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><rect x="1.5" y="2.5" width="19" height="15" rx="2.4"/><path d="M9 15.1h4"/></svg>iPad
+          </button>
+          <button type="button" data-device="iphone" aria-controls="iphone">
+            <svg width="13" height="19" viewBox="0 0 14 22" aria-hidden="true"><rect x="1" y="1" width="12" height="20" rx="3"/><path d="M6 3.5h2"/></svg>iPhone
+          </button>
+        </div>
+        <div class="previews" aria-live="polite">
+          <figure id="mac">
+            <a class="shot" href="assets/mac.png" aria-label="Enlarge the Mac transfer queue">
+              <img src="assets/mac.png" alt="BitMatch copying A014 to DIT SSD and Shuttle SSD, with A015 queued next." width="1778" height="1294" fetchpriority="high">
+            </a>
+            <figcaption><strong>Copy &amp; Verify on Mac.</strong> Set up the next card while the current one copies.</figcaption>
+          </figure>
+          <figure id="ipad">
+            <a class="shot" href="assets/ipad.png" aria-label="Enlarge the iPad cart display">
+              <img src="assets/ipad.png" alt="iPad cart display showing Camera A at 64 percent, with separate progress for two backups on the Mac." width="2316" height="1512">
+            </a>
+            <figcaption><strong>Cart display on iPad.</strong> Follow each drive’s progress from a few feet away.</figcaption>
+          </figure>
+          <figure id="iphone">
+            <a class="shot" href="assets/iphone.png" aria-label="Enlarge Remote on iPhone">
+              <img src="assets/iphone.png" alt="BitMatch Remote on iPhone connected to Cart Mac with controls for the active transfer, cart display and History." width="1170" height="2532">
+            </a>
+            <figcaption><strong>Remote on iPhone.</strong> Check the Mac’s backups without leaving your spot on set.</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
-    <section class="details wrap" aria-labelledby="details-title">
+    <section id="faq" class="details wrap" aria-labelledby="details-title">
       <div class="heading">
-        <h2 id="details-title">BitMatch FAQ</h2>
+        <h2 id="details-title">Questions</h2>
         <a class="guide" href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">Read the guide</a>
       </div>
       <div class="questions">
+        <details id="install-mac">
+          <summary>How do I install BitMatch on my Mac?</summary>
+          <p>Open the downloaded disk image, then drag BitMatch into Applications. Eject the disk image and open BitMatch from Applications.</p>
+          <p>BitMatch runs on Apple silicon and Intel Macs with macOS <span class="minimum">15.5</span> or later. Already installed? Choose <strong>BitMatch → Check for Updates…</strong> in the menu bar.</p>
+        </details>
         <details id="overview">
           <summary>What can BitMatch do?</summary>
           <ul>
-            <li><strong>Back up a shoot.</strong> Copy a card to several drives at once and queue the next card while you work.</li>
+            <li><strong>Back up a shoot.</strong> Copy a card to several drives at once and queue the next card while you work. On iPhone or iPad, tap the progress bar to open the queue.</li>
             <li><strong>Verify every copy.</strong> Multiple modes use industry-standard checksums to compare each backup with the original card, file by file.</li>
             <li><strong>Keep your Mac screen free.</strong> Use <a href="#remote">Remote mode</a> on an iPad or iPhone to start and monitor backups while you work in another app. Traveling light? <a href="#mobile">Copy directly on iPhone or iPad.</a></li>
             <li><strong>Hand off to post.</strong> Export a report for the editor and keep an ASC MHL record with each backup.</li>
@@ -117,31 +144,32 @@
             <li><strong>Thorough</strong> reads the card again for each backup and checks two fingerprints per file (SHA-256 and MD5).</li>
             <li><strong>Paranoid</strong> reads the card again for each backup, compares every byte with the original and checks the SHA-256 fingerprint too.</li>
           </ol>
+          <p><strong>Selected files verified</strong> only covers the files you chose. Keep the card if you selected a folder, used Quick or see any exceptions. Check the whole card and your backups before you reuse it.</p>
           <a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md#how-verification-works">Compare verification modes</a>
         </details>
         <details>
           <summary>Can I back up one card to several drives at once?</summary>
-          <p>Yes. Pick your card, then add a folder on each backup drive. Start the transfer once and BitMatch writes to all of them in one pass. You can see the progress and results for each drive separately.</p>
+          <p>Yes. Pick your card, then add a folder on each backup drive. Start the transfer once and BitMatch writes to all of them in one pass. You can see each drive’s progress separately. Use distinct physical drives. Two folders or partitions on one drive share the same risk if it fails.</p>
         </details>
         <details id="remote">
           <summary>How does Remote mode work?</summary>
           <p>Set your iPad beside your Mac and leave your edit full screen. Once you’re set up, you can close the BitMatch window on your Mac and start backups or check each drive from your iPad. You can also check in from across the set on your iPhone.</p>
-          <p>Keep the card and drives connected to your Mac. Use BitMatch 0.3.0 or later on both devices on the same local network. On the Mac, go to <strong>Settings → Remote</strong>, allow paired devices and choose <strong>Pair a device</strong>. Scan the invitation in Remote on your iPad or iPhone, then approve access on the Mac.</p>
+          <p>Keep the card and drives connected to your Mac. Use the latest BitMatch on both devices on the same local network. On the Mac, go to <strong>Settings → Remote</strong>, allow paired devices and choose <strong>Pair a device</strong>. On iPad, choose <strong>Remote</strong> at the top. On iPhone, tap the title to find it. Scan the invitation and approve access on the Mac.</p>
           <p>Leave your Mac awake with BitMatch running in the background. The copy keeps going even if your iPad or iPhone goes to sleep.</p>
           <a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md#use-an-ipad-or-iphone-as-a-mac-remote">Set up Remote</a>
         </details>
         <details id="mobile">
           <summary>What if I want to leave my laptop at home?</summary>
-          <p>You can travel lighter and back up cards directly on your iPhone or iPad. Plug in your card reader and backup drives, choose the folders in Files and keep BitMatch open until the transfer finishes.</p>
+          <p>Choose <strong>One-time</strong> in Copy &amp; Verify. Plug in your card reader and backup drives, pick the folders in Files and keep BitMatch open until the transfer finishes. For Project, use <a href="#remote">Remote</a> to control your Mac. Files can’t confirm whether two folders are on separate physical drives.</p>
           <p>The <a href="https://testflight.apple.com/join/eYvCADyn">TestFlight alpha</a> needs iOS or iPadOS 18.5 or later. Try it with a spare card or footage you’ve already backed up before taking it on a shoot.</p>
         </details>
         <details>
           <summary>A drive came unplugged. Do I have to start over?</summary>
-          <p>Keep the card and reconnect the same drives. Reopen BitMatch, check the interrupted job and choose <strong>Retry</strong>. On Mac, you may need to give the queue access to a folder again.</p>
+          <p>Keep the card and reconnect the same drives. Open History, review the interrupted job and choose <strong>Retry</strong> if offered. If a conflicting file blocks the retry, use a fresh backup folder and verify again. On Mac, you may need to give the queue access to a folder again.</p>
           <p>BitMatch checks what’s already on the drive before reusing a file. It leaves conflicting files alone and keeps the original attempt in History.</p>
           <a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md#queue-recovery-and-handoff">Recover a transfer</a>
         </details>
-        <details>
+        <details id="parashoot">
           <summary>I use ParaShoot. Can BitMatch hand off a card?</summary>
           <p>Yes, on Mac. Open ParaShoot, choose your backup destinations and leave Prep Mode off. In BitMatch, choose <strong>BitMatch → Set Up ParaShoot…</strong> and turn on <strong>Send to ParaShoot</strong> instead of automatic eject. Try it with a spare card first.</p>
           <p>BitMatch waits until it marks the whole card safe to erase. The card must still be mounted and free of other transfers. Quick copies, individual folders and failed jobs don’t qualify.</p>
@@ -168,7 +196,7 @@
   </main>
 
   <footer class="wrap">
-    <a href="https://github.com/BitmatchApp/Bitmatch">BitMatch on GitHub</a>
+    <a class="back" href="./"><img src="assets/icon.png" alt="" width="32" height="32"> BitMatch</a>
     <nav aria-label="Resources">
       <a href="https://github.com/BitmatchApp/Bitmatch/releases/latest">Releases</a>
       <a href="https://github.com/BitmatchApp/Bitmatch/blob/main/CHANGELOG.md">Changelog</a>

@@ -1,5 +1,23 @@
-// Both product shots remain ordinary links without scripting.
-const product = document.querySelector('.product');
+// Without JavaScript the three previews are ordinary linked figures.
+const gallery = document.querySelector('.gallery');
+const switcher = gallery.querySelector('.switcher');
+const buttons = [...switcher.querySelectorAll('button')];
+const figures = buttons.map(button => document.getElementById(button.dataset.device));
+const phone = matchMedia('(max-width: 640px)');
+let chosen = false;
+let selected = -1;
+
+function select(index) {
+  if (buttons[index].hidden) index = buttons.findIndex(button => !button.hidden);
+  selected = index;
+  buttons.forEach((button, i) => {
+    button.setAttribute('aria-pressed', String(i === index));
+    figures[i].hidden = i !== index;
+  });
+  switcher.hidden = buttons.filter(button => !button.hidden).length < 2;
+  gallery.hidden = index < 0;
+}
+
 const viewer = document.createElement('dialog');
 const large = new Image();
 const closeViewer = document.createElement('button');
@@ -10,12 +28,25 @@ document.body.append(viewer);
 viewer.addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', () => large.remove());
 
-for (const link of product.querySelectorAll('a')) {
+buttons.forEach((button, i) => {
+  button.addEventListener('click', () => {
+    chosen = true;
+    select(i);
+  });
+  button.addEventListener('keydown', event => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const available = buttons.filter(b => !b.hidden);
+    const next = available[(available.indexOf(button) + step + available.length) % available.length];
+    next.focus();
+    next.click();
+  });
+  const link = figures[i].querySelector('.shot');
   const shot = link.querySelector('img');
   function hideMissing() {
-    link.hidden = true;
-    if (link.classList.contains('screen')) product.classList.add('without-mac');
-    product.querySelector('figcaption').hidden = !!product.querySelector('a:not([hidden])');
+    button.hidden = true;
+    select(selected < 0 ? 0 : selected);
   }
   shot.addEventListener('error', hideMissing);
   if (shot.complete && !shot.naturalWidth) hideMissing();
@@ -28,7 +59,13 @@ for (const link of product.querySelectorAll('a')) {
     viewer.setAttribute('aria-label', shot.alt);
     viewer.showModal();
   });
+});
+function chooseDefault() {
+  if (!chosen) select(phone.matches ? 2 : 0);
 }
+chooseDefault();
+gallery.classList.add('enhanced');
+phone.addEventListener('change', chooseDefault);
 
 // Keep bookmarks to the mobile section and Homebrew command useful.
 function revealSection() {
