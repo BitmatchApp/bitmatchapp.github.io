@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BitMatch | Free, open-source camera card backups</title>
-  <meta name="description" content="BitMatch is free and open source. Back up camera cards to multiple drives and verify every copy on Mac. Join the iPhone and iPad alpha on TestFlight.">
+  <meta name="description" content="BitMatch is free and open source. Back up and verify camera cards on Mac, iPad or iPhone. Try the iPhone and iPad alpha on TestFlight.">
   <link rel="canonical" href="https://bitmatchapp.github.io/">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BitMatch | Free, open-source camera card backups">
-  <meta property="og:description" content="Copy footage to multiple drives, verify each backup and control your Mac from an iPhone or iPad. No subscription or per-card fees.">
+  <meta property="og:description" content="Copy and verify camera cards on Mac, iPad or iPhone. You can also control Mac backups from your iPad or iPhone.">
   <meta property="og:url" content="https://bitmatchapp.github.io/">
   <meta property="og:image" content="https://bitmatchapp.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -56,7 +56,7 @@
     <section class="hero wrap" aria-labelledby="headline">
       <div class="intro">
         <h1 id="headline">Bring every take home.</h1>
-        <p class="lead">Back up your camera card to multiple drives at once. By default, BitMatch verifies every copy, file by file.</p>
+        <p class="lead">Back up your camera card to multiple drives at once.<br>Free and open source.</p>
         <div class="install" id="install">
           <a class="download" data-version="0.3.1" href="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.1/BitMatch-0.3.1.dmg">
             <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
@@ -73,7 +73,6 @@
             <span>Join TestFlight<small>iPhone &amp; iPad</small></span>
           </a>
         </div>
-        <a class="source-link" href="https://github.com/BitmatchApp/Bitmatch">Free and open source</a>
       </div>
       <div class="gallery">
         <div class="switcher" role="group" aria-label="Preview BitMatch on a device" hidden>
@@ -94,18 +93,42 @@
             </a>
             <figcaption><strong>Copy &amp; Verify on Mac.</strong> Set up the next card while the current one copies.</figcaption>
           </figure>
-          <figure id="ipad">
-            <a class="shot" href="assets/ipad.png" aria-label="Enlarge the iPad cart display">
-              <img src="assets/ipad.png" alt="iPad cart display showing Camera A at 64 percent, with separate progress for two backups on the Mac." width="2316" height="1512">
-            </a>
-            <figcaption><strong>Cart display on iPad.</strong> Follow each drive’s progress from a few feet away.</figcaption>
-          </figure>
-          <figure id="iphone">
-            <a class="shot" href="assets/iphone.png" aria-label="Enlarge Remote on iPhone">
-              <img src="assets/iphone.png" alt="BitMatch Remote on iPhone connected to Cart Mac with controls for the active transfer, cart display and History." width="1170" height="2532">
-            </a>
-            <figcaption><strong>Remote on iPhone.</strong> Check the Mac’s backups without leaving your spot on set.</figcaption>
-          </figure>
+          <div id="ipad">
+            <div class="modes" role="group" aria-label="iPad workflow" hidden>
+              <button type="button" aria-controls="ipad-copy">Copy on iPad</button>
+              <button type="button" aria-controls="ipad-cart">Mac cart display</button>
+            </div>
+            <figure id="ipad-copy">
+              <a class="shot" href="assets/ipad-copy.png" aria-label="Enlarge Copy &amp; Verify on iPad">
+                <img src="assets/ipad-copy.png" alt="The iPad copying card A014 directly to two backups, with the transfer queue at the bottom." width="2316" height="1512">
+              </a>
+              <figcaption><strong>Copy &amp; Verify on iPad.</strong> Connect the card reader and backup drives directly to your iPad.</figcaption>
+            </figure>
+            <figure id="ipad-cart">
+              <a class="shot" href="assets/ipad.png" aria-label="Enlarge the iPad cart display">
+                <img src="assets/ipad.png" fetchpriority="low" alt="The iPad cart display showing Camera A at 64 percent, with progress for both backups on the Mac." width="2316" height="1512">
+              </a>
+              <figcaption><strong>Cart display on iPad.</strong> The Mac does the copying. See each drive’s progress from a few feet away.</figcaption>
+            </figure>
+          </div>
+          <div id="iphone">
+            <div class="modes" role="group" aria-label="iPhone workflow" hidden>
+              <button type="button" aria-controls="iphone-copy">Copy on iPhone</button>
+              <button type="button" aria-controls="iphone-remote">Mac remote</button>
+            </div>
+            <figure id="iphone-copy">
+              <a class="shot" href="assets/iphone-copy.png" aria-label="Enlarge Copy &amp; Verify on iPhone">
+                <img src="assets/iphone-copy.png" alt="The iPhone copying card A014 directly to two backups, with progress and pause controls at the bottom." width="1170" height="2532">
+              </a>
+              <figcaption><strong>Copy &amp; Verify on iPhone.</strong> Plug in your reader and drives, then keep BitMatch open while it copies.</figcaption>
+            </figure>
+            <figure id="iphone-remote">
+              <a class="shot" href="assets/iphone.png" aria-label="Enlarge Remote on iPhone">
+                <img src="assets/iphone.png" fetchpriority="low" alt="BitMatch Remote on iPhone connected to Cart Mac with controls for the active transfer, cart display and History." width="1170" height="2532">
+              </a>
+              <figcaption><strong>Remote on iPhone.</strong> Start a transfer on the Mac, pause it or check History from across the set.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>

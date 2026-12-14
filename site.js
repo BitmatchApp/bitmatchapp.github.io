@@ -1,22 +1,61 @@
-// Without JavaScript the three previews are ordinary linked figures.
+// Without JavaScript, all five views remain ordinary linked screenshots.
 const gallery = document.querySelector('.gallery');
-const switcher = gallery.querySelector('.switcher');
-const buttons = [...switcher.querySelectorAll('button')];
-const figures = buttons.map(button => document.getElementById(button.dataset.device));
 const phone = matchMedia('(max-width: 640px)');
-let chosen = false;
-let selected = -1;
 
-function select(index) {
-  if (buttons[index].hidden) index = buttons.findIndex(button => !button.hidden);
-  selected = index;
-  buttons.forEach((button, i) => {
-    button.setAttribute('aria-pressed', String(i === index));
-    figures[i].hidden = i !== index;
+// Each control owns its own selection. Changing devices leaves the other
+// device's workflow intact, even when only one of its screenshots loads.
+function bindChoices(group, initial) {
+  const buttons = [...group.querySelectorAll('button')];
+  let selected;
+  const available = () => buttons.filter(b => !b.hidden);
+
+  function show(button) {
+    const choices = available();
+    selected = choices.includes(button) ? button : choices[0];
+    buttons.forEach(b => {
+      const active = b === selected;
+      b.setAttribute('aria-pressed', String(active));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !active;
+    });
+    group.hidden = choices.length < 2;
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => show(button));
+    button.addEventListener('keydown', event => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const choices = available();
+      const next = choices[(choices.indexOf(button) + step + choices.length) % choices.length];
+      next.focus();
+      next.click();
+    });
   });
-  switcher.hidden = buttons.filter(button => !button.hidden).length < 2;
-  gallery.hidden = index < 0;
+  show(initial);
+  return {
+    show,
+    remove(id) {
+      buttons.find(b => b.getAttribute('aria-controls') === id).hidden = true;
+      show(selected);
+      return Boolean(selected);
+    }
+  };
 }
+
+const switcher = gallery.querySelector('.switcher');
+const defaultDevice = () => switcher.querySelector(phone.matches ? '[data-device=iphone]' : '[data-device=mac]');
+const devices = bindChoices(switcher, defaultDevice());
+// Once someone interacts with the gallery, keep that device on rotation.
+const adapt = () => devices.show(defaultDevice());
+phone.addEventListener('change', adapt);
+gallery.addEventListener('click', () => phone.removeEventListener('change', adapt), { once: true });
+
+const modes = new Map();
+for (const group of gallery.querySelectorAll('.modes')) {
+  modes.set(group.parentElement, bindChoices(group, group.querySelector('button')));
+}
+gallery.classList.add('enhanced');
 
 const viewer = document.createElement('dialog');
 const large = new Image();
@@ -28,27 +67,16 @@ document.body.append(viewer);
 viewer.addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', () => large.remove());
 
-buttons.forEach((button, i) => {
-  button.addEventListener('click', () => {
-    chosen = true;
-    select(i);
-  });
-  button.addEventListener('keydown', event => {
-    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const available = buttons.filter(b => !b.hidden);
-    const next = available[(available.indexOf(button) + step + available.length) % available.length];
-    next.focus();
-    next.click();
-  });
-  const link = figures[i].querySelector('.shot');
+for (const link of gallery.querySelectorAll('.shot')) {
   const shot = link.querySelector('img');
   function hideMissing() {
-    button.hidden = true;
-    select(selected < 0 ? 0 : selected);
+    const figure = link.closest('figure');
+    const device = figure.parentElement;
+    const choices = modes.get(device);
+    if (choices && choices.remove(figure.id)) return;
+    gallery.hidden = !devices.remove(choices ? device.id : figure.id);
   }
-  shot.addEventListener('error', hideMissing);
+  shot.addEventListener('error', hideMissing, { once: true });
   if (shot.complete && !shot.naturalWidth) hideMissing();
   link.addEventListener('click', event => {
     if (!viewer.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -59,13 +87,7 @@ buttons.forEach((button, i) => {
     viewer.setAttribute('aria-label', shot.alt);
     viewer.showModal();
   });
-});
-function chooseDefault() {
-  if (!chosen) select(phone.matches ? 2 : 0);
 }
-chooseDefault();
-gallery.classList.add('enhanced');
-phone.addEventListener('change', chooseDefault);
 
 // Keep bookmarks to the mobile section and Homebrew command useful.
 function revealSection() {

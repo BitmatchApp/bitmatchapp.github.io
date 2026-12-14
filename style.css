@@ -50,7 +50,7 @@ img, svg { display: block; }
 .brand img { width:3.1rem; height:auto; margin-left:-.31rem }
 nav { gap:clamp(1rem,2.7vw,2.4rem) }
 nav a { font-size:1rem; font-weight:530; min-height:2.75rem; color:#d6e3ee }
-nav a:hover, footer a:hover, .source-link:hover { color:var(--mint) }
+nav a:hover, footer a:hover { color:var(--mint) }
 .github { gap:.5rem }
 .github svg { width:1.2rem }
 body { position:relative; isolation:isolate; }
@@ -87,10 +87,9 @@ h1 {
 .testflight { background:#142239d6; box-shadow:inset 0 0 0 1px #d2ecff59 }
 .testflight:hover { background:#243c54 }
 .testflight small { color:#c2d4e6 }
-.source-link { display:inline-block; font-size:.94rem; margin-top:.45rem; padding:.5rem; color:#c0d5e6; font-weight:500 }
-.source-link::after { content:'↗'; margin-left:.3em; font: .95em system-ui }
-.gallery { margin-top:clamp(1.5rem,2.4vw,3.3rem) }
+.gallery { margin-top:clamp(2.3rem,3.6vw,4.1rem) }
 .switcher {
+  position:relative; z-index:1;
   margin:0 auto 1.55rem; width:fit-content; padding:.25rem; gap:.12rem;
   background:#051629eb; border:1px solid #d5f6ff3b; border-radius:2rem;
   box-shadow:0 6px 18px #0107164a; backdrop-filter:blur(20px);
@@ -104,7 +103,33 @@ h1 {
 .switcher button[aria-pressed=true] { background:#e9f6fc; color:#071624; box-shadow:0 2px 6px #0004 }
 .previews { --stage:min(65vw,40.44rem); }
 .previews figure { display:grid; justify-items:center; row-gap:1.95rem }
-.previews figure + figure { margin-top:2.6rem }
+.previews > * + *, .previews figure + figure { margin-top:2.6rem }
+.enhanced .previews > * { margin-top:0 }
+.modes {
+  position:relative; isolation:isolate;
+  display:flex; justify-content:center; align-items:center; gap:1.3rem;
+  width:fit-content; margin:-1.18rem auto 1.45rem;
+  border-bottom:1px solid #b4d9f84a;
+}
+/* Soften the bright horizon behind the workflow labels. */
+.modes::before {
+  content:""; position:absolute; inset:-.5rem -1.55rem -.65rem;
+  background:#041226de; border-radius:1.6rem; filter:blur(1.16rem);
+  z-index:-1; pointer-events:none;
+}
+.modes button {
+  position:relative; padding:.2rem; min-height:2.75rem;
+  font-size:.95rem; font-weight:580; letter-spacing:-.008em;
+  border:0; color:#c9dbea; background:transparent;
+}
+.modes button:hover { color:#fff }
+.modes button[aria-pressed=true] { color:var(--mint) }
+.modes button[aria-pressed=true]::after {
+  content:""; position:absolute; inset:auto 0 -1px;
+  height:3px; border-radius:2px; background:currentColor;
+}
+.modes button:focus-visible { border-radius:.35rem; outline-offset:1px }
+
 .enhanced .previews figure { margin:0; grid-template-rows:var(--stage) auto; align-items:center; }
 .shot {
   display:block; cursor:zoom-in; background:#080a0c; border-radius:1rem;
@@ -218,7 +243,7 @@ footer a { display: inline-flex; align-items: center; color: var(--mist); font-s
   h1 { font-size:clamp(3.2rem,5.7vw,5rem) }
   .lead { margin-top:.85rem; font-size:1.18rem }
   .install { margin-top:1.4rem }
-  .gallery { margin-top:1.1rem }
+  .gallery { margin-top:1.95rem }
   .landscape { height:51rem }
 }
 @media(max-width:800px) {
@@ -250,11 +275,10 @@ footer a { display: inline-flex; align-items: center; color: var(--mist); font-s
   .install a { padding:.8rem .73rem; gap:.44rem; font-size:.94rem; border-radius:.9rem }
   .install svg { width:1.25rem }
   .install small { font-size:.72rem }
-  .source-link { font-size:.9rem }
   .switcher { margin-bottom:1.75rem }
   .switcher button { padding-inline:clamp(.68rem,3vw,1.15rem); font-size:.94rem; gap:.36rem }
   .switcher svg { max-width:1.1rem }
-  .gallery { margin-top:1rem }
+  .gallery { margin-top:2.1rem }
   .previews { --stage:auto }
   .enhanced #iphone .shot { width:min(75%,16.2rem); }
   .enhanced #ipad .shot { width:95% }
@@ -285,5 +309,5 @@ footer a { display: inline-flex; align-items: center; color: var(--mist); font-s
   *, *::before, *::after { animation:none !important; transition:none !important; transform:none !important }
 }
 @media(forced-colors:active) {
-  .switcher button[aria-pressed=true],.install a { outline:2px solid ButtonText }
+  .switcher button[aria-pressed=true],.modes button[aria-pressed=true],.install a { outline:2px solid ButtonText }
 }
