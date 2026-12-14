@@ -1,4 +1,4 @@
-// Without JavaScript, all five views remain ordinary linked screenshots.
+// Without JavaScript, all five views remain ordinary screenshots.
 const gallery = document.querySelector('.gallery');
 const phone = matchMedia('(max-width: 640px)');
 
@@ -46,10 +46,12 @@ function bindChoices(group, initial) {
 const switcher = gallery.querySelector('.switcher');
 const defaultDevice = () => switcher.querySelector(phone.matches ? '[data-device=iphone]' : '[data-device=mac]');
 const devices = bindChoices(switcher, defaultDevice());
-// Once someone interacts with the gallery, keep that device on rotation.
+// Once someone selects a device or workflow, keep that device on rotation.
 const adapt = () => devices.show(defaultDevice());
 phone.addEventListener('change', adapt);
-gallery.addEventListener('click', () => phone.removeEventListener('change', adapt), { once: true });
+gallery.addEventListener('click', event => {
+  if (event.target.closest('button')) phone.removeEventListener('change', adapt);
+});
 
 const modes = new Map();
 for (const group of gallery.querySelectorAll('.modes')) {
@@ -57,20 +59,9 @@ for (const group of gallery.querySelectorAll('.modes')) {
 }
 gallery.classList.add('enhanced');
 
-const viewer = document.createElement('dialog');
-const large = new Image();
-const closeViewer = document.createElement('button');
-closeViewer.type = 'button';
-closeViewer.textContent = 'Close';
-viewer.append(closeViewer);
-document.body.append(viewer);
-viewer.addEventListener('click', () => viewer.close());
-viewer.addEventListener('close', () => large.remove());
-
-for (const link of gallery.querySelectorAll('.shot')) {
-  const shot = link.querySelector('img');
+for (const shot of gallery.querySelectorAll('.shot')) {
   function hideMissing() {
-    const figure = link.closest('figure');
+    const figure = shot.closest('figure');
     const device = figure.parentElement;
     const choices = modes.get(device);
     if (choices && choices.remove(figure.id)) return;
@@ -78,15 +69,6 @@ for (const link of gallery.querySelectorAll('.shot')) {
   }
   shot.addEventListener('error', hideMissing, { once: true });
   if (shot.complete && !shot.naturalWidth) hideMissing();
-  link.addEventListener('click', event => {
-    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    large.alt = shot.alt;
-    viewer.prepend(large);
-    large.src = shot.currentSrc || shot.src;
-    viewer.setAttribute('aria-label', shot.alt);
-    viewer.showModal();
-  });
 }
 
 // Keep bookmarks to the mobile section and Homebrew command useful.

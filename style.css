@@ -132,8 +132,7 @@ h1 {
 
 .enhanced .previews figure { margin:0; grid-template-rows:var(--stage) auto; align-items:center; }
 .shot {
-  display:block; cursor:zoom-in; background:#080a0c; border-radius:1rem;
-  outline-offset:12px;
+  display:block; height:auto; background:#080a0c; border-radius:1rem;
   box-shadow:0 0 0 1px #c5edff45,0 0 0 6px #0c1b2a9e,0 0 0 7px #e0f6ff3d,0 21px 55px -12px #010913ce;
 }
 #mac .shot { width:min(100%,55.5625rem) }
@@ -144,23 +143,13 @@ h1 {
 #ipad .shot { width:min(96%,57rem); border-radius:3% / 4.6%; }
 #iphone .shot { width:min(82%,17.75rem); border-radius:14% / 6.5%; }
 @media(min-width:641px) { .enhanced #iphone .shot { width:calc(var(--stage) * .435) } }
-.shot img { display:block; border-radius:inherit; width:100%; height:auto }
 figcaption { font-size:1.0625rem; line-height:1.5; color:var(--mist); text-wrap:balance; padding:0 .7rem }
 figcaption strong { color:var(--paper); font-weight:620 }
 .enhanced .shot { animation:appear .24s ease-out }
 @keyframes appear { from { opacity:.4; transform:translateY(4px) } }
 @media (hover:hover) {
   .download:hover,.testflight:hover { transform:translateY(-2px) }
-  .shot:hover { outline:1px solid #8bf6ff91; outline-offset:12px }
 }
-dialog { background:transparent; padding:0; border:0; max-width:96vw; max-height:96dvh; overflow:visible; cursor:zoom-out; color:white }
-dialog img { max-width:96vw; max-height:calc(94dvh - 60px); object-fit:contain; border-radius:.7rem }
-dialog::backdrop { background:#020914ef }
-dialog button {
-  display:block; border:1px solid #d7f4ff80; background:#162834;
-  color:white; border-radius:2rem; padding:0 1.1rem; min-height:44px; margin:.7rem auto 0;
-}
-body:has(dialog[open]) { overflow:hidden }
 .details {
   display: grid;
   grid-template-columns: 38% minmax(0, 1fr);
