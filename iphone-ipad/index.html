@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back up camera cards on iPhone and iPad | BitMatch TestFlight</title>
+  <meta name="description" content="Copy an SD card to external drives on iPhone or iPad and verify each backup with SHA-256. Join the free BitMatch TestFlight alpha or set up Mac Remote.">
+  <link rel="canonical" href="https://bitmatchapp.github.io/iphone-ipad/">
+  <link rel="icon" href="../assets/favicon.png?v=032">
+  <link rel="apple-touch-icon" href="../assets/icon.png?v=032">
+  <meta name="theme-color" content="#040d1b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BitMatch for iPhone and iPad">
+  <meta property="og:description" content="Back up a camera card in the field or control a Mac on the cart. Try the free, open-source alpha on TestFlight.">
+  <meta property="og:url" content="https://bitmatchapp.github.io/iphone-ipad/">
+  <meta property="og:image" content="https://bitmatchapp.github.io/assets/ipad-copy.png">
+  <meta property="og:image:alt" content="BitMatch on iPad copying camera card A014 to two backup drives.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "BitMatch: Verified Offload",
+    "url": "https://bitmatchapp.github.io/iphone-ipad/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": ["iOS 18.5 or later", "iPadOS 18.5 or later"],
+    "author": { "@type": "Person", "name": "Mike Cerisano", "url": "https://mcerisano.com/" },
+    "description": "Back up camera cards on iPhone and iPad, verify copies with SHA-256 or control transfers on a Mac. Public TestFlight alpha.",
+    "image": "https://bitmatchapp.github.io/assets/icon.png",
+    "screenshot": ["https://bitmatchapp.github.io/assets/ipad-copy.png", "https://bitmatchapp.github.io/assets/iphone-copy.png", "https://bitmatchapp.github.io/assets/ipad.png"],
+    "installUrl": "https://testflight.apple.com/join/eYvCADyn",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=032a">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="landscape" aria-hidden="true"></div>
+  <header class="wrap top">
+    <a class="brand" href="../" aria-label="BitMatch home"><img src="../assets/icon.png?v=032" width="54" height="54" alt="">BitMatch</a>
+    <nav aria-label="On this page"><a href="#direct">Copy a card</a><a href="#remote">Remote</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="opening" aria-labelledby="headline">
+      <div>
+        <h1 id="headline">Back up camera cards on iPhone and iPad.</h1>
+        <p class="lead">Copy straight to external drives and check each backup against the card. Working from a cart? Control the Mac from the same app.</p>
+        <div class="install">
+          <a class="download" href="https://testflight.apple.com/join/eYvCADyn">
+            <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+            <span>Join on TestFlight<small>Free public alpha</small></span>
+          </a>
+        </div>
+        <p class="minimum">Requires iOS or iPadOS 18.5 or later.</p>
+      </div>
+      <div class="pair">
+        <img class="tablet" src="../assets/ipad-copy.png" width="2316" height="1512" fetchpriority="high" alt="Copy &amp; Verify on iPad with A014 copying to two backup drives.">
+        <img class="phone" src="../assets/iphone-copy.png" width="1170" height="2532" alt="The iPhone layout with progress and controls along the bottom.">
+      </div>
+    </section>
+    <section class="workflow" id="direct" aria-labelledby="copy-title">
+      <div>
+        <h2 id="copy-title">Copy without a laptop</h2>
+        <p>For your first run, use a card you’ve already backed up. Install Apple’s TestFlight app, then open the <a href="https://testflight.apple.com/join/eYvCADyn">BitMatch invitation</a> on that device.</p>
+      </div>
+      <ol>
+        <li><strong>Check the connections.</strong> Plug in your card reader and backup drives. Open Files and look under Browse → Locations. If a drive is missing, check the adapter and try a powered hub.</li>
+        <li><strong>Choose what to copy.</strong> In Copy &amp; Verify, select One-time. Pick the source in Files and a folder on each backup drive. Two folders on one drive still share a single point of failure.</li>
+        <li><strong>Keep BitMatch onscreen.</strong> Start the copy in Standard mode. Tap the progress bar to see the queue. Switching apps or locking the screen can interrupt a local transfer.</li>
+        <li><strong>Read each result.</strong> Standard reads back each copy and compares its SHA-256 checksum with the source. Wait for verification to finish. A selected folder covers only those files. Keep the originals if anything is missing, skipped or interrupted.</li>
+      </ol>
+    </section>
+    <section class="workflow cart" id="remote" aria-labelledby="remote-title">
+      <div>
+        <h2 id="remote-title">Leave the drives on the Mac</h2>
+        <p>Use your iPad as a cart display or check progress from your iPhone. The Mac keeps copying even if the controller goes to sleep.</p>
+        <a class="guide" href="../#install">Get BitMatch for Mac</a>
+      </div>
+      <div>
+        <img class="tablet" src="../assets/ipad.png" width="2316" height="1512" loading="lazy" alt="Cart display on iPad showing progress for Camera A and each backup drive on the Mac.">
+        <ol>
+          <li><strong>On the Mac,</strong> open Settings → Remote, allow paired devices and choose Pair a device. Keep the Mac awake and both devices on the same local network.</li>
+          <li><strong>On iPhone,</strong> tap the title at the top and select Remote. On iPad, choose Remote in the top bar or use the title menu in a narrow window. Scan the invitation or enter the code.</li>
+          <li><strong>Approve the device on the Mac.</strong> Confirm the station, card and backup drives in Remote before you start. Open Cart display to see progress from across the room.</li>
+        </ol>
+      </div>
+    </section>
+    <aside>
+      <h2>Something interrupted the copy?</h2>
+      <p>Keep your card. Reconnect the drives, reopen BitMatch and check the last attempt in History. A full progress bar alone doesn’t tell you whether every file verified.</p>
+      <a class="guide" href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md#queue-recovery-and-handoff">Read the recovery guide</a>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <a class="back" href="../"><img src="../assets/icon.png?v=032" alt="" width="32" height="32"> BitMatch</a>
+    <nav aria-label="Resources">
+      <a href="https://testflight.apple.com/join/eYvCADyn">Join TestFlight</a>
+      <a href="../#faq">FAQ</a>
+      <a href="https://github.com/BitmatchApp/Bitmatch">GitHub</a>
+    </nav>
+  </footer>
+</body>
+</html>

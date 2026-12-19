@@ -300,3 +300,6 @@ footer a { display: inline-flex; align-items: center; color: var(--mist); font-s
 @media(forced-colors:active) {
   .switcher button[aria-pressed=true],.modes button[aria-pressed=true],.install a { outline:2px solid ButtonText }
 }
+
+figcaption a { text-decoration:underline; text-decoration-color:#64efd07d; text-underline-offset:.2em }
+figcaption a:hover { text-decoration-color:var(--mint) }

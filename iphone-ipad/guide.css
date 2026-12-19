@@ -1,0 +1,47 @@
+.opening, .workflow { display:grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap:7%; }
+.opening { align-items:center; padding-block:clamp(3.5rem, 6vw, 6.5rem) clamp(6rem, 10vw, 9rem); }
+h1 { font-size:clamp(2.65rem,4.9vw,4.25rem); }
+.lead { margin-inline:0; font-size:clamp(1.08rem,1.45vw,1.3rem); text-wrap:pretty; }
+.install { justify-content:start; }
+.minimum { margin-top:1rem; font-size:.95rem; color:#deecf5; }
+.pair { position:relative; padding:0 9% 8% 0; }
+.tablet, .phone {
+  width:100%; height:auto; border-radius:3% / 4.6%;
+  box-shadow:0 0 0 .45rem #020408,0 0 0 .52rem #455464,0 0 0 .61rem #b7dfff69,0 1.4rem 3rem #01050eb8;
+}
+.pair .phone { width:24%; position:absolute; right:0; bottom:0; border-radius:14% / 6.5%; box-shadow:0 0 0 .3rem #020408,0 0 0 .38rem #8c9eac,-.3rem .8rem 2rem #01050ecd; }
+.workflow, aside { border-top:1px solid var(--rule); padding-block:clamp(3rem,6vw,6rem); scroll-margin-top:1rem; }
+.workflow p, aside p, ol { font-size:1.1rem; line-height:1.58; color:#ccddea; text-wrap:pretty; }
+.workflow p, aside p { margin-top:1rem; max-width:60ch; }
+.workflow a, aside a { color:var(--mint); text-decoration:underline; text-underline-offset:.22em; }
+ol { padding-left:1.35rem; margin:0; }
+li { padding-left:.45rem; }
+li + li { margin-top:1.25rem; }
+li::marker { color:var(--mint); font-weight:600; }
+.cart img { width:96%; margin: .6rem auto 2.5rem; }
+footer { border-top:1px solid var(--rule); }
+@media(max-width:800px) {
+  .opening, .workflow { grid-template-columns:100%; gap:1.6rem; }
+  .opening { text-align:center; padding-block:2rem 4.5rem; gap:3rem; }
+  .install { align-items:center; justify-content:center; }
+  .install a.download { justify-content:center; width:auto; padding:.84rem 1.35rem; }
+  h1 { max-width:14em; margin:auto; font-size:clamp(2.45rem,9.6vw,3.8rem); }
+  .lead { margin-inline:auto; max-width:32em; }
+  .minimum { margin-top:.8rem; }
+  .pair { width:min(95%,34rem); margin:auto; }
+  .workflow p, aside p, ol { font-size:1.03rem; }
+  .guide { display:flex; align-items:center; margin-top:.6rem; }
+}
+@media(max-width:400px) {
+  .top nav { gap:.85rem; }
+  .top nav a { font-size:.88rem; }
+  .top { flex-wrap:wrap; }
+}
+/* Keep the small compatibility line readable over the snow in the landscape. */
+.landscape::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, #030b1b99, transparent 64%), linear-gradient(0deg, var(--ink), transparent 43%);
+}
+@media(max-width:800px) {
+  .landscape::after { background:linear-gradient(180deg, transparent 0%, #030b1b66 55%, transparent 80%); }
+}

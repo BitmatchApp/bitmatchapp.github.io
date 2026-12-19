@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="mnFlF1WSk-qXjUwCrgyk4vPGRgdLNvGiogOkyRow5RU">
+  <meta name="msvalidate.01" content="2C1922C605A9347565E2BEC315AF7467">
   <title>BitMatch | Free, open-source camera card backups</title>
-  <meta name="description" content="BitMatch is free and open source. Back up and verify camera cards on Mac, iPad or iPhone. Try the iPhone and iPad alpha on TestFlight.">
+  <meta name="description" content="Back up camera cards to multiple drives and verify each copy on Mac, iPhone or iPad. Free and open source. Join the mobile alpha on TestFlight.">
   <link rel="canonical" href="https://bitmatchapp.github.io/">
   <link rel="icon" href="assets/favicon.png?v=032">
   <link rel="apple-touch-icon" href="assets/icon.png?v=032">
@@ -25,13 +27,17 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "description": "Copy camera cards to multiple drives in one pass. Compare each backup with the original card, file by file, using industry-standard checksums or a byte-for-byte comparison.",
     "url": "https://bitmatchapp.github.io/",
-    "downloadUrl": "https://github.com/BitmatchApp/Bitmatch/releases/latest",
+    "author": { "@type": "Person", "name": "Mike Cerisano", "url": "https://mcerisano.com/" },
+    "image": "https://bitmatchapp.github.io/assets/icon.png",
+    "screenshot": "https://bitmatchapp.github.io/assets/mac.png",
+    "downloadUrl": ["https://github.com/BitmatchApp/Bitmatch/releases/latest", "https://testflight.apple.com/join/eYvCADyn"],
+    "softwareHelp": "https://bitmatchapp.github.io/iphone-ipad/",
     "license": "https://opensource.org/licenses/MIT"
   }
   </script>
   <meta property="og:image:alt" content="BitMatch copying a camera card to two backups on Mac.">
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=032">
+  <link rel="stylesheet" href="style.css?v=032a">
   <script src="site.js?v=032" defer></script>
 </head>
 <body>
@@ -98,11 +104,11 @@
             </div>
             <figure id="ipad-copy">
               <img class="shot" src="assets/ipad-copy.png" alt="The iPad copying card A014 directly to two backups, with the transfer queue at the bottom." width="2316" height="1512">
-              <figcaption><strong>Copy &amp; Verify on iPad.</strong> Connect the card reader and backup drives directly to your iPad.</figcaption>
+              <figcaption><a href="iphone-ipad/#direct"><strong>Copy &amp; Verify on iPad.</strong></a> Connect the card reader and backup drives directly to your iPad.</figcaption>
             </figure>
             <figure id="ipad-cart">
               <img class="shot" src="assets/ipad.png" fetchpriority="low" alt="The iPad cart display showing Camera A at 64 percent, with progress for both backups on the Mac." width="2316" height="1512">
-              <figcaption><strong>Cart display on iPad.</strong> The Mac does the copying. See each drive’s progress from a few feet away.</figcaption>
+              <figcaption><a href="iphone-ipad/#remote"><strong>Cart display on iPad.</strong></a> The Mac does the copying. See each drive’s progress from a few feet away.</figcaption>
             </figure>
           </div>
           <div id="iphone">
@@ -112,11 +118,11 @@
             </div>
             <figure id="iphone-copy">
               <img class="shot" src="assets/iphone-copy.png" alt="The iPhone copying card A014 directly to two backups, with progress and pause controls at the bottom." width="1170" height="2532">
-              <figcaption><strong>Copy &amp; Verify on iPhone.</strong> Plug in your reader and drives, then keep BitMatch open while it copies.</figcaption>
+              <figcaption><a href="iphone-ipad/#direct"><strong>Copy &amp; Verify on iPhone.</strong></a> Plug in your reader and drives, then keep BitMatch open while it copies.</figcaption>
             </figure>
             <figure id="iphone-remote">
               <img class="shot" src="assets/iphone.png?v=032" fetchpriority="low" alt="BitMatch Remote on iPhone connected to Cart Mac with controls for the active transfer, cart display and History." width="1170" height="2532">
-              <figcaption><strong>Remote on iPhone.</strong> Start a transfer on the Mac, pause it or check History from across the set.</figcaption>
+              <figcaption><a href="iphone-ipad/#remote"><strong>Remote on iPhone.</strong></a> Start a transfer on the Mac, pause it or check History from across the set.</figcaption>
             </figure>
           </div>
         </div>
@@ -175,6 +181,7 @@
           <summary>What if I want to leave my laptop at home?</summary>
           <p>Choose <strong>One-time</strong> in Copy &amp; Verify. Plug in your card reader and backup drives, pick the folders in Files and keep BitMatch open until the transfer finishes. For Project, use <a href="#remote">Remote</a> to control your Mac. Files can’t confirm whether two folders are on separate physical drives.</p>
           <p>The <a href="https://testflight.apple.com/join/eYvCADyn">TestFlight alpha</a> needs iOS or iPadOS 18.5 or later. Try it with a spare card or footage you’ve already backed up before taking it on a shoot.</p>
+          <a href="iphone-ipad/">Set up a card reader or Mac Remote on iPhone and iPad</a>
         </details>
         <details>
           <summary>A drive came unplugged. Do I have to start over?</summary>
