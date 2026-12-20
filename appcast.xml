@@ -5,6 +5,32 @@
     <link>https://bitmatchapp.github.io/</link>
     <description>BitMatch release updates</description>
     <item>
+      <title>Version 0.3.3</title>
+      <sparkle:version>39</sparkle:version>
+      <sparkle:shortVersionString>0.3.3</sparkle:shortVersionString>
+      <pubDate>Sun, 20 Dec 2026 23:08:00 +0000</pubDate>
+      <description>&lt;div style="font: -apple-system-body; font-family: -apple-system, sans-serif; padding: 4px 8px;"&gt;&lt;p dir="auto"&gt;If a drive drops out halfway through a job, you need to know which copies finished and what still needs your attention. That’s where I spent most of my time on this update. Thanks to everyone who’s been trying BitMatch on set and telling me what breaks.&lt;/p&gt;
+&lt;h3 dir="auto"&gt;What changed&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;&lt;strong&gt;Interrupted transfers.&lt;/strong&gt; History keeps the reason a copy failed, even when a cancellation or retry follows. Reconnecting a drive with the same name doesn’t clear an earlier warning.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Check.&lt;/strong&gt; BitMatch can now read classic MHL 1.1 inventories with XXH64BE checksums alongside MD5 and SHA-1. When a file lists both old and new XXH64 values, BitMatch checks that they agree. A match covers only the files listed in the inventory.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Empty recordings.&lt;/strong&gt; BitMatch flags recognized audio and video files that contain zero bytes. A copy can match perfectly and still contain no footage.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 dir="auto"&gt;A few things you can try&lt;/h3&gt;
+&lt;p dir="auto"&gt;Look in &lt;strong&gt;Settings → Experiments&lt;/strong&gt;. The optional features are off by default. Changes apply on this device and leave transfers already running alone.&lt;/p&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;&lt;strong&gt;Recheck returning cards&lt;/strong&gt; to see what’s new or missing when a card comes back.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Organize camera and sound rolls&lt;/strong&gt; by shoot day or department, and &lt;strong&gt;review a project retry&lt;/strong&gt; before starting it again.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Read-ahead&lt;/strong&gt; lets the card start reading the next block while the drives write. With &lt;strong&gt;Adaptive writes&lt;/strong&gt;, a faster drive can write a few blocks ahead of a slower one. Try one at a time on a new Standard transfer with at least two backups.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p dir="auto"&gt;Cascading transfers and partial-file recovery are still in testing. You can read about them in Experiments, but they aren’t enabled for live transfers.&lt;/p&gt;
+&lt;p dir="auto"&gt;I tested with physical media and simulated slow drives, stalls and disconnects. The speed difference depends on your setup. Try the optional features with footage you’ve already backed up. Keep the original until you’ve reviewed every backup and resolved any warnings.&lt;/p&gt;
+&lt;p dir="auto"&gt;&lt;a href="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.3/BitMatch-0.3.3.dmg"&gt;Download for Mac&lt;/a&gt; · &lt;a href="https://testflight.apple.com/join/eYvCADyn" rel="nofollow"&gt;Join the iPhone and iPad TestFlight&lt;/a&gt; · &lt;a href="https://github.com/BitmatchApp/Bitmatch/issues"&gt;Report a problem&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</description>
+      <sparkle:fullReleaseNotesLink>https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.3.3</sparkle:fullReleaseNotesLink>
+      <sparkle:minimumSystemVersion>15.5</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.3/BitMatch-0.3.3.dmg" sparkle:edSignature="V3q6ycJxJE0epjONC/bckhchDHam/Ou5PGPh1Sg1ioA854RXqS11ypXgKg7J5WoqtDaO7hENmPblQzhno/4qBQ==" length="17832109" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 0.3.2</title>
       <sparkle:version>38</sparkle:version>
       <sparkle:shortVersionString>0.3.2</sparkle:shortVersionString>
