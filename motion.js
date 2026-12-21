@@ -2,7 +2,6 @@
 // landscape and every screenshot still work without this script.
 (() => {
   const sky = document.querySelector('.flow canvas');
-  const control = document.querySelector('.motion');
   const previews = document.querySelector('.previews');
   const still = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const ctx = sky.getContext('2d');
@@ -123,7 +122,7 @@
     ctx.globalAlpha = 1;
   }
 
-  let paused = false, frame = 0, time = 0, last = 0;
+  let frame = 0, time = 0, last = 0;
   const visible = new Set();
   function tick(now) {
     if (now - last >= 1000 / 30 - 1 || !last) {
@@ -134,8 +133,8 @@
     frame = requestAnimationFrame(tick);
   }
   function update() {
-    const running = !still.matches && !paused && !document.hidden;
-    control.hidden = sky.hidden = still.matches;
+    const running = !still.matches && !document.hidden;
+    sky.hidden = still.matches;
     previews.classList.toggle('running', running && visible.has(previews));
     if (running && visible.has(sky)) {
       if (!frame) frame = requestAnimationFrame(tick);
@@ -144,14 +143,6 @@
       last = frame = 0;
     }
   }
-  control.title = 'Pause motion';
-  control.addEventListener('click', () => {
-    paused = !paused;
-    control.classList.toggle('paused', paused);
-    control.title = paused ? 'Play motion' : 'Pause motion';
-    control.setAttribute('aria-label', control.title);
-    update();
-  });
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) visible.add(entry.target);

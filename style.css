@@ -308,25 +308,6 @@ figcaption a:hover { text-decoration-color:var(--mint) }
    Mirror the photo only. Keep canvas coordinates and reading order intact. */
 .flow, .flow canvas { scale:-1 1 }
 .flow canvas { width:100%; height:62% }
-.motion {
-  display:grid; place-items:center; width:44px; height:44px; flex:none;
-  color:var(--paper); background:#07192b96; border:1px solid #c0ebff42;
-  border-radius:50%;
-}
-.motion:hover { border-color:var(--mint); color:var(--mint) }
-.motion .play, .motion.paused .pause { display:none }
-.motion.paused .play { display:block }
-@media(max-width:640px) {
-  .top nav:has(.motion:not([hidden])) { gap:clamp(.32rem,calc(8vw - 1rem),1.1rem) }
-  .top nav:has(.motion:not([hidden])) .github { margin-right:0 }
-  .flow + .top { flex-wrap:wrap }
-  .motion { margin-right:-.4rem }
-}
-@media(max-width:354px) {
-  .flow + .top .brand { font-size:1.08rem; gap:.22rem }
-  .flow + .top .brand img { width:2.2rem }
-  .flow + .top nav a { font-size:.86rem }
-}
 .transfer-shot { position:relative; overflow:hidden }
 .transfer-shot img { width:100%; height:auto }
 .sweep { position:absolute; pointer-events:none; border-radius:100vw; overflow:hidden }
@@ -343,5 +324,5 @@ figcaption a:hover { text-decoration-color:var(--mint) }
   84%,100% { transform:translateX(240%) }
 }
 @media(prefers-reduced-motion:reduce), (forced-colors:active) {
-  .sweep, .motion, .flow canvas { display:none }
+  .sweep, .flow canvas { display:none }
 }
