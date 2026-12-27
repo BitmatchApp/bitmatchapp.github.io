@@ -5,6 +5,93 @@
     <link>https://bitmatchapp.github.io/</link>
     <description>BitMatch release updates</description>
     <item>
+      <title>Version 0.3.4</title>
+      <sparkle:version>40</sparkle:version>
+      <sparkle:shortVersionString>0.3.4</sparkle:shortVersionString>
+      <pubDate>Sun, 27 Dec 2026 05:24:20 +0000</pubDate>
+      <description>&lt;div style="font: -apple-system-body; font-family: -apple-system, sans-serif; padding: 4px 8px;"&gt;&lt;p dir="auto"&gt;This is a big one. I went through the whole app looking for anything that could mislead you about a card, fixed what I found, and tested the result with a real card and two real SSDs. Settings got a makeover along the way.&lt;/p&gt;
+&lt;h3 dir="auto"&gt;Cards and drives that disconnect&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;A card that comes out mid-copy is named in plain words, with &lt;strong&gt;Retry&lt;/strong&gt; right on its row&lt;/li&gt;
+&lt;li&gt;Retry works after a half-finished copy on exFAT and FAT&lt;/li&gt;
+&lt;li&gt;Clips that are missing when a card comes back are named&lt;/li&gt;
+&lt;li&gt;Retry after a backup dropped out can end "Safe to erase", with ASC MHL on too&lt;/li&gt;
+&lt;li&gt;Clearer messages when a backup can't be opened or written&lt;/li&gt;
+&lt;li&gt;Fewer false warnings about connected cards that can't be read&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 dir="auto"&gt;"Safe to erase"&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;Stricter about cards and backups that change after a copy, in the queue, History, reports and the Master Report&lt;/li&gt;
+&lt;li&gt;Standard takes a second look at small samples of larger files&lt;/li&gt;
+&lt;li&gt;Thorough and Paranoid compare their reads of the card&lt;/li&gt;
+&lt;li&gt;Files are read from the drive again before a check, where the drive allows it&lt;/li&gt;
+&lt;li&gt;Existing files on a backup are left alone in more situations&lt;/li&gt;
+&lt;li&gt;Problems found before a stop or a retry are remembered&lt;/li&gt;
+&lt;li&gt;Finished cards are announced only after their last check&lt;/li&gt;
+&lt;li&gt;Cloud drives mounted like disks are no longer accepted as backups&lt;/li&gt;
+&lt;li&gt;CODEX HDE volumes are recognized and stopped before copying (not yet tried with a real one)&lt;/li&gt;
+&lt;li&gt;Files too large for a backup's format get their own explanation&lt;/li&gt;
+&lt;li&gt;&lt;code class="notranslate"&gt;.DS_Store&lt;/code&gt; and &lt;code class="notranslate"&gt;._.DS_Store&lt;/code&gt; files no longer hold up a good card&lt;/li&gt;
+&lt;li&gt;Better guidance for cards with other &lt;code class="notranslate"&gt;._&lt;/code&gt; files&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 dir="auto"&gt;Settings&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;Five pages on the Mac instead of seven, and a simpler list on iPhone and iPad&lt;/li&gt;
+&lt;li&gt;Pictures of what each verification mode reads&lt;/li&gt;
+&lt;li&gt;Folder names chosen by example&lt;/li&gt;
+&lt;li&gt;Settings that are off say why&lt;/li&gt;
+&lt;li&gt;Three camera controls that weren't needed are gone&lt;/li&gt;
+&lt;li&gt;Clearer import and export of settings and folder presets&lt;/li&gt;
+&lt;li&gt;Choices you make while a card copies are saved&lt;/li&gt;
+&lt;li&gt;Editing a waiting card or retrying a project card leaves your usual choices alone&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 dir="auto"&gt;Check&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;Export a report every time, with every file and its result in the CSV&lt;/li&gt;
+&lt;li&gt;Better handling of drives that hold several cards&lt;/li&gt;
+&lt;li&gt;Folder comparisons give the same answer either way round&lt;/li&gt;
+&lt;li&gt;Unfinished, damaged or very old records no longer stop a whole check&lt;/li&gt;
+&lt;li&gt;One unreadable clip no longer ends a check, and it is named&lt;/li&gt;
+&lt;li&gt;&lt;code class="notranslate"&gt;._&lt;/code&gt; files are compared too&lt;/li&gt;
+&lt;li&gt;JSON reports use new names for the left and right folder&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 dir="auto"&gt;ASC MHL&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;Cards that bring their own record are checked against it, and BitMatch adds its entry to the copies&lt;/li&gt;
+&lt;li&gt;Interrupted entries are cleaned up and recorded again&lt;/li&gt;
+&lt;li&gt;Saving a record no longer waits for the network&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 dir="auto"&gt;Mac&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;Automatic eject works from any screen&lt;/li&gt;
+&lt;li&gt;Steadier speed and time left&lt;/li&gt;
+&lt;li&gt;The green ring on a verified card is always complete&lt;/li&gt;
+&lt;li&gt;Fixes for window size, scrolling and colors&lt;/li&gt;
+&lt;li&gt;Master Report no longer replaces another file with the same name&lt;/li&gt;
+&lt;li&gt;Escape keeps copying when you're asked about stopping&lt;/li&gt;
+&lt;li&gt;Clearer pairing with an iPhone or iPad&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 dir="auto"&gt;iPhone and iPad&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;Screen switches work right away, and the screen stays awake between queued cards&lt;/li&gt;
+&lt;li&gt;All report names can be filled in&lt;/li&gt;
+&lt;li&gt;The version is shown in Settings&lt;/li&gt;
+&lt;li&gt;Better layout at large text sizes&lt;/li&gt;
+&lt;li&gt;Clearer Mac settings on a paired device&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p dir="auto"&gt;There are also many smaller fixes to wording, VoiceOver and Voice Control.&lt;/p&gt;
+&lt;h3 dir="auto"&gt;Good to know&lt;/h3&gt;
+&lt;ul dir="auto"&gt;
+&lt;li&gt;&lt;strong&gt;Server uploads (SFTP) are gone.&lt;/strong&gt; Earlier uploads may never have finished, so don't count on them as a backup.&lt;/li&gt;
+&lt;li&gt;A half-copied file on an exFAT or FAT drive stays there with a name ending in &lt;code class="notranslate"&gt;.bitmatch-failed&lt;/code&gt;. Once the card is safely backed up, you can delete it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p dir="auto"&gt;As always, keep the original until you've looked at every backup and any warnings.&lt;/p&gt;
+&lt;p dir="auto"&gt;&lt;a href="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.4/BitMatch-0.3.4.dmg"&gt;Download for Mac&lt;/a&gt; · &lt;a href="https://testflight.apple.com/join/eYvCADyn" rel="nofollow"&gt;Join the iPhone and iPad TestFlight&lt;/a&gt; · &lt;a href="https://github.com/BitmatchApp/Bitmatch/issues"&gt;Report a problem&lt;/a&gt; · &lt;a href="https://github.com/BitmatchApp/Bitmatch/blob/v0.3.4/CHANGELOG.md"&gt;Full list of changes&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</description>
+      <sparkle:fullReleaseNotesLink>https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.3.4</sparkle:fullReleaseNotesLink>
+      <sparkle:minimumSystemVersion>15.5</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/BitmatchApp/Bitmatch/releases/download/v0.3.4/BitMatch-0.3.4.dmg" sparkle:edSignature="zZQW92oClvzrA6OFqWhr2D7bRi5Z1RuZ/Cd3codWqZDk2ouv6GmuX8h1XRuXLfI4VjKt5EfRggEhYjqQxEz4DQ==" length="18915893" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 0.3.3</title>
       <sparkle:version>39</sparkle:version>
       <sparkle:shortVersionString>0.3.3</sparkle:shortVersionString>
