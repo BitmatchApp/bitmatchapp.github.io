@@ -1,0 +1,1 @@
+{"headers":[{"source":"/(.*)","headers":[{"key":"Content-Security-Policy","value":"default-src 'none'; script-src 'self'; connect-src 'self'; frame-ancestors https://bitmatchapp.github.io"},{"key":"X-Robots-Tag","value":"noindex"},{"key":"Referrer-Policy","value":"no-referrer"}]}]}

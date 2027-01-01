@@ -1,0 +1,1 @@
+Deploy this directory alone to the bitmatch-web-insights Vercel project. GitHub Pages serves analytics.js and remains the only public site. The bridge only accepts messages from the Pages origin. Check both view and event requests when changing Vercel analytics versions.
