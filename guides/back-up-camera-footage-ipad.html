@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to back up camera footage with an iPad instead of a laptop | BitMatch</title>
+  <meta name="description" content="An iPad camera-card backup setup using a card reader, external drives and verified copies, plus when to use an iPad as a Mac remote.">
+  <link rel="canonical" href="https://bitmatchapp.github.io/guides/back-up-camera-footage-ipad.html">
+  <link rel="icon" href="../assets/favicon.png?v=032">
+  <link rel="apple-touch-icon" href="../assets/icon.png?v=032">
+  <meta name="theme-color" content="#040c18">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to back up camera footage with an iPad instead of a laptop">
+  <meta property="og:description" content="An iPad camera-card backup setup using a card reader, external drives and verified copies, plus when to use an iPad as a Mac remote.">
+  <meta property="og:url" content="https://bitmatchapp.github.io/guides/back-up-camera-footage-ipad.html">
+  <meta property="og:image" content="https://bitmatchapp.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=032a">
+  <link rel="stylesheet" href="guides.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to back up camera footage with an iPad instead of a laptop", "description": "An iPad camera-card backup setup using a card reader, external drives and verified copies, plus when to use an iPad as a Mac remote.", "url": "https://bitmatchapp.github.io/guides/back-up-camera-footage-ipad.html", "author": {"@type": "Person", "name": "Mike Cerisano", "url": "https://mcerisano.com/"}, "datePublished": "2027-01-01", "dateModified": "2027-01-01"}</script>
+</head>
+<body class="field-guides">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="../" aria-label="BitMatch home"><img src="../assets/icon.png?v=032" width="54" height="54" alt="">BitMatch</a>
+    <nav aria-label="Site navigation"><a href="../">Home</a><a href="./">Field guides</a></nav>
+  </header>
+  <main id="main" class="reading">
+    <p class="breadcrumb"><a href="./">Field guides</a> / How to back up camera footage with an iPad instead of a laptop</p>
+    <article>
+      <header class="article-heading">
+        <h1>How to back up camera footage with an iPad instead of a laptop</h1>
+        <p class="byline">By <a href="https://mcerisano.com/">Mike Cerisano</a> · <time datetime="2027-01-01">January 1, 2027</time></p>
+      </header>
+      <div class="article-body">
+<p>For a compact travel shoot, carrying a laptop just to offload cards may be more equipment than you want. An iPad with a suitable reader, powered hub and external storage can be an interesting alternative. But treating it as a backup station requires more than copying a folder in Files.</p>
+<h2 id="what-to-pack">What to pack</h2>
+<p>You need an iPad with compatible storage connectivity, a card reader for the format you use, two independent destination drives, suitable data-capable cables, and enough power for the whole setup. A powered hub can help when several devices need power at once. Confirm that your iPad can see the source and both destination folders before leaving home.</p>
+<p>The requirements depend on your specific hardware. Test the setup with your own drives and power arrangement before taking it on location. Avoid trusting an untested adapter chain with irreplaceable media.</p>
+<h2 id="test-your-kit-before-you-travel">Test your kit before you travel</h2>
+<ul>
+<li>Connect the hub to power, then attach the reader and both drives. In Files, identify each storage location by name; use distinct labels so the backup disks cannot be confused.</li>
+<li>Check that the drives have room for the full card and are writable on the iPad. FAT32 cannot hold a single file of 4 GB or larger, even when there is plenty of free space. Do not reformat a drive that contains media you need.</li>
+<li>With a spare card, copy a representative mix of clips and sidecars, including one very large clip. Verify both independent destinations and open a few clips on a separate machine if available.</li>
+<li>Try the exact cables, hub and power bank or power adapter you plan to pack. Record the time to a finished verification, not just copying time.</li>
+</ul>
+<p>If the setup drops a drive while testing, fix the power or connectivity problem before relying on it in the field.</p>
+<h2 id="copy-and-verify-locally-on-the-ipad">Copy and verify locally on the iPad</h2>
+<p>BitMatch's public iPhone and iPad TestFlight alpha supports direct copying to connected storage. It uses folders you select through Files. You need iPadOS 18.5 or later for the current TestFlight build, according to the <a href="https://bitmatchapp.github.io/">BitMatch website</a>.</p>
+<ol type="1">
+<li>Connect the card reader and backup drives and make sure the system recognizes them.</li>
+<li>In BitMatch, begin a One-time Copy &amp; Verify transfer. Select the card and backup folders through Files.</li>
+<li>Confirm that the two destination folders are on separate physical drives. BitMatch on iPad cannot confirm that for you.</li>
+<li>Choose Standard verification and start. Keep the app open until the transfer finishes and inspect the final result.</li>
+<li>Review the result, including the scope of the source selection. A Files provider may show only part of a drive. A selected-files result is not full-card clearance.</li>
+<li>If a cable disconnects or iPadOS interrupts the attempt, preserve the source and review History before retrying.</li>
+</ol>
+<p>A USB-C hub is not a guarantee of stable delivery, and a completed progress bar is not a verification report. Maintain adequate power and free space. Keep the original card until all required independent copies have been verified under your production's policy.</p>
+<h2 id="or-use-the-ipad-as-a-cart-display">Or use the iPad as a cart display</h2>
+<p>There is another workflow that may be more practical if a Mac is already on the cart. Let the Mac handle the actual copy and use the iPad as a remote.</p>
+<p>The two devices need to share a working local network. Pair them in BitMatch's settings, approve the connection on Mac, and check the Mac name and selected destinations before starting a copy. With the Mac updated to v0.3.5 and the latest mobile TestFlight build installed, you can browse the Mac’s offered drives and shared folders from the iPad, pick a source and backup locations, and begin the transfer without reopening the Mac window. The iPad can monitor progress while the Mac continues working, even if the remote screen sleeps. See the <a href="https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.3.5">v0.3.5 release notes</a>.</p>
+<p>Direct copying and Remote mode are different: in the first, drives plug into the iPad and the iPad does the work. In the second, drives stay plugged into the Mac and the iPad is a controller.</p>
+<h2 id="should-you-leave-the-laptop-at-home">Should you leave the laptop at home?</h2>
+<p>For noncritical travel photography, an iPad workflow may be worth exploring. For demanding shoots, the answer depends on the required turnaround, storage accessories, backup policies and reliability testing. The mobile app is a public alpha, not an unconditional replacement for a production-approved station.</p>
+<p>For setup screens and the TestFlight invitation, see <a href="/iphone-ipad/">BitMatch for iPhone and iPad</a>.</p>
+      </div>
+    </article>
+    <aside class="related" aria-labelledby="related-title">
+      <h2 id="related-title">More field guides</h2>
+      <ul><li><a href="verify-camera-card-backups-macos.html">How to back up and verify camera cards on a Mac</a></li><li><a href="free-hedge-shotput-pro-alternative.html">Choosing camera-card offload software</a></li><li><a href="what-is-asc-mhl.html">What is ASC MHL? A filmmaker&#x27;s guide to media hash lists</a></li><li><a href="sha256-vs-file-size-verification.html">SHA-256 vs file-size verification for camera backups</a></li></ul>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <a class="back" href="../"><img src="../assets/icon.png?v=032" alt="" width="32" height="32"> BitMatch</a>
+    <nav aria-label="Resources"><a href="../">Website</a><a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">User guide</a><a href="https://github.com/BitmatchApp/Bitmatch/issues">Report an issue</a></nav>
+    <a href="https://mcerisano.com/">Built by Mike Cerisano</a>
+  </footer>
+</body>
+</html>

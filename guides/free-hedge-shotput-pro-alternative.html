@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choosing camera-card offload software | BitMatch</title>
+  <meta name="description" content="A practical way to compare OffShoot, ShotPut Pro and BitMatch: verification, interruption handling, report quality and your own hardware.">
+  <link rel="canonical" href="https://bitmatchapp.github.io/guides/free-hedge-shotput-pro-alternative.html">
+  <link rel="icon" href="../assets/favicon.png?v=032">
+  <link rel="apple-touch-icon" href="../assets/icon.png?v=032">
+  <meta name="theme-color" content="#040c18">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Choosing camera-card offload software">
+  <meta property="og:description" content="A practical way to compare OffShoot, ShotPut Pro and BitMatch: verification, interruption handling, report quality and your own hardware.">
+  <meta property="og:url" content="https://bitmatchapp.github.io/guides/free-hedge-shotput-pro-alternative.html">
+  <meta property="og:image" content="https://bitmatchapp.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=032a">
+  <link rel="stylesheet" href="guides.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Choosing camera-card offload software", "description": "A practical way to compare OffShoot, ShotPut Pro and BitMatch: verification, interruption handling, report quality and your own hardware.", "url": "https://bitmatchapp.github.io/guides/free-hedge-shotput-pro-alternative.html", "author": {"@type": "Person", "name": "Mike Cerisano", "url": "https://mcerisano.com/"}, "datePublished": "2027-01-01", "dateModified": "2027-01-01"}</script>
+</head>
+<body class="field-guides">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="../" aria-label="BitMatch home"><img src="../assets/icon.png?v=032" width="54" height="54" alt="">BitMatch</a>
+    <nav aria-label="Site navigation"><a href="../">Home</a><a href="./">Field guides</a></nav>
+  </header>
+  <main id="main" class="reading">
+    <p class="breadcrumb"><a href="./">Field guides</a> / Choosing camera-card offload software</p>
+    <article>
+      <header class="article-heading">
+        <h1>Choosing camera-card offload software</h1>
+        <p class="byline">By <a href="https://mcerisano.com/">Mike Cerisano</a> · <time datetime="2027-01-01">January 1, 2027</time></p>
+      </header>
+      <div class="article-body">
+<p>If you have been researching software to back up camera cards, you have probably encountered OffShoot (formerly Hedge) and ShotPut Pro. Both are established products built around verified media transfers. But if you are an independent filmmaker, student, or small crew, you may also be looking for a free option.</p>
+<p>This guide is published by the developer of BitMatch, so the comparison is not an independent review. It is meant to help you decide what to test on your own workflow.</p>
+<h2 id="what-you-need-from-an-offload-application">What you need from an offload application</h2>
+<p>Before comparing feature lists, write down the things your particular shoot requires.</p>
+<ul>
+<li>Can you copy a card to every required independent backup drive without repeatedly configuring it?</li>
+<li>Can the software compare the bytes on the backups with the source rather than relying only on sizes?</li>
+<li>Does it preserve the card structure and make incomplete transfers obvious?</li>
+<li>Can it document what was verified and let you review interrupted jobs?</li>
+<li>Does it support your operating system, readers, file systems, handoff format and production policies?</li>
+<li>Can you get the training and support your production needs?</li>
+</ul>
+<p>These questions matter more than a nominal transfer speed claim. A useful test involves your own readers, drives and actual mix of large clips and small sidecar files, including time spent verifying the destinations.</p>
+<h2 id="three-products-worth-looking-at">Three products worth looking at</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
+<thead>
+<tr class="header">
+<th scope="col">Tool</th>
+<th scope="col">What to know</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OffShoot, formerly Hedge</td>
+<td>The vendor describes a verified transfer and ingest tool with metadata management. Its product documentation covers different workflow tiers and operating systems. See the <a href="https://hedge.co/products/offshoot">official product page</a>.</td>
+</tr>
+<tr class="even">
+<td>ShotPut Pro</td>
+<td>Imagine Products offers verified media offloads and media-oriented PDF reports, with separate Mac and Windows offerings. See the <a href="https://www.imagineproducts.com/product/shotput-pro">official product page</a>.</td>
+</tr>
+<tr class="odd">
+<td>BitMatch</td>
+<td>Free, MIT-licensed macOS software for copying to multiple destinations, SHA-256 readback verification, transfer queues and reports. The Mac app is still in development; iPhone and iPad builds are publicly available through TestFlight. See the <a href="https://bitmatchapp.github.io/">website</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Commercial products have different licensing, feature tiers and support arrangements. Consult their current documentation or ask the vendor before purchasing. This is not a claim that the applications offer the same feature set or service level.</p>
+<h2 id="when-to-try-a-free-tool">When to try a free tool</h2>
+<p>BitMatch is designed around a straightforward backup workflow: pick a source, add destination folders, select verification and start. It can queue cards, review transfer history, generate PDF/CSV/JSON reports and ASC MHL inventories. It can also let a paired iPad or iPhone monitor or control a Mac on the same local network. In <a href="https://github.com/BitmatchApp/Bitmatch/releases/tag/v0.3.5">v0.3.5</a>, the paired mobile device can browse the Mac’s available drives and shared folders and choose its source and destinations. Update both devices before using that feature.</p>
+<p>The macOS version requires macOS 15.5 or newer. The iOS and iPadOS builds remain beta software. For a production with established tooling or a mandated workflow, keep using the approved process until a replacement has been evaluated and accepted.</p>
+<p>Because the Mac version is openly licensed, you can inspect its <a href="https://github.com/BitmatchApp/Bitmatch">source code</a> and try it without a paid license. The mobile TestFlight is free at the time of writing.</p>
+<h2 id="run-the-same-test-with-each-tool">Run the same test with each tool</h2>
+<p>Use expendable test files or duplicate footage. Copy the same card to the same drives, with comparable verification settings. Use fresh folders between runs, record both copy and verification time, and avoid testing on your only copy of anything. Try a normal copy, then a deliberately interrupted transfer on disposable media.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
+<thead>
+<tr class="header">
+<th scope="col">Record</th>
+<th scope="col">What to examine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Copy and verification time</td>
+<td>Measure until the final result and any required reports are complete.</td>
+</tr>
+<tr class="even">
+<td>Two backup drives</td>
+<td>Verify that both were independently checked.</td>
+</tr>
+<tr class="odd">
+<td>Interrupted job</td>
+<td>Can you identify what completed, retry it, and avoid silently overwriting conflicts?</td>
+</tr>
+<tr class="even">
+<td>Handoff</td>
+<td>Can someone unfamiliar with the app identify the card, destinations, warnings and recorded hashes?</td>
+</tr>
+<tr class="odd">
+<td>Production fit</td>
+<td>Does the tool satisfy your system, training, support and delivery requirements?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write down the result for each app, not just whichever finishes first. Check the vendor's documentation about what each mode actually verifies; identical names don't guarantee identical behavior.</p>
+<p>There is no universally best tool for every crew. Choose the one that meets your production's requirements, and never make untested backup software your only protection on a real shoot.</p>
+      </div>
+    </article>
+    <aside class="related" aria-labelledby="related-title">
+      <h2 id="related-title">More field guides</h2>
+      <ul><li><a href="verify-camera-card-backups-macos.html">How to back up and verify camera cards on a Mac</a></li><li><a href="back-up-camera-footage-ipad.html">How to back up camera footage with an iPad instead of a laptop</a></li><li><a href="what-is-asc-mhl.html">What is ASC MHL? A filmmaker&#x27;s guide to media hash lists</a></li><li><a href="sha256-vs-file-size-verification.html">SHA-256 vs file-size verification for camera backups</a></li></ul>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <a class="back" href="../"><img src="../assets/icon.png?v=032" alt="" width="32" height="32"> BitMatch</a>
+    <nav aria-label="Resources"><a href="../">Website</a><a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">User guide</a><a href="https://github.com/BitmatchApp/Bitmatch/issues">Report an issue</a></nav>
+    <a href="https://mcerisano.com/">Built by Mike Cerisano</a>
+  </footer>
+</body>
+</html>

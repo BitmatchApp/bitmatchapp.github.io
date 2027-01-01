@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to back up and verify camera cards on a Mac | BitMatch</title>
+  <meta name="description" content="A practical camera-card offload workflow for filmmakers: use independent drives, verify each backup, and document the handoff before reusing media.">
+  <link rel="canonical" href="https://bitmatchapp.github.io/guides/verify-camera-card-backups-macos.html">
+  <link rel="icon" href="../assets/favicon.png?v=032">
+  <link rel="apple-touch-icon" href="../assets/icon.png?v=032">
+  <meta name="theme-color" content="#040c18">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to back up and verify camera cards on a Mac">
+  <meta property="og:description" content="A practical camera-card offload workflow for filmmakers: use independent drives, verify each backup, and document the handoff before reusing media.">
+  <meta property="og:url" content="https://bitmatchapp.github.io/guides/verify-camera-card-backups-macos.html">
+  <meta property="og:image" content="https://bitmatchapp.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=032a">
+  <link rel="stylesheet" href="guides.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to back up and verify camera cards on a Mac", "description": "A practical camera-card offload workflow for filmmakers: use independent drives, verify each backup, and document the handoff before reusing media.", "url": "https://bitmatchapp.github.io/guides/verify-camera-card-backups-macos.html", "author": {"@type": "Person", "name": "Mike Cerisano", "url": "https://mcerisano.com/"}, "datePublished": "2027-01-01", "dateModified": "2027-01-01"}</script>
+</head>
+<body class="field-guides">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="../" aria-label="BitMatch home"><img src="../assets/icon.png?v=032" width="54" height="54" alt="">BitMatch</a>
+    <nav aria-label="Site navigation"><a href="../">Home</a><a href="./">Field guides</a></nav>
+  </header>
+  <main id="main" class="reading">
+    <p class="breadcrumb"><a href="./">Field guides</a> / How to back up and verify camera cards on a Mac</p>
+    <article>
+      <header class="article-heading">
+        <h1>How to back up and verify camera cards on a Mac</h1>
+        <p class="byline">By <a href="https://mcerisano.com/">Mike Cerisano</a> · <time datetime="2027-01-01">January 1, 2027</time></p>
+      </header>
+      <div class="article-body">
+<p>At the end of a shoot, dragging a camera card into two folders is easy. The harder part is knowing whether every file arrived intact, whether both copies are actually independent, and whether the editor can identify which media belongs to which card.</p>
+<p>A repeatable offload workflow makes those questions much easier to answer. You do not need a complicated cart to start, but you do need a little discipline.</p>
+<h2 id="start-with-two-independent-destinations">Start with two independent destinations</h2>
+<p>Connect the camera card, a card reader and at least two separate physical drives. One can be a working drive and the other an independent backup. Two folders or partitions on a single drive do not protect against that drive failing.</p>
+<p>Label the destinations clearly, check available space, and use a consistent folder structure under each one. For example:</p>
+<ul>
+<li>Project / Shoot date / Camera A / A001</li>
+<li>Project / Shoot date / Camera B / B001</li>
+</ul>
+<p>Preserve the original card contents and directory structure. Camera formats can depend on sidecar files, metadata or nested folders, not just the clips you can see at first glance.</p>
+<h2 id="a-verified-copy-step-by-step">A verified copy, step by step</h2>
+<p>On a Mac running macOS 15.5 or later, <a href="https://bitmatchapp.github.io/">BitMatch</a> is a free, open-source option for verified offloads. It is still a developing, one-person project; evaluate it with disposable media before taking it on a job.</p>
+<ol type="1">
+<li>Install BitMatch and test with a spare card or files you have already backed up.</li>
+<li>In Copy &amp; Verify, choose One-time. Select the entire card, not just the DCIM folder.</li>
+<li>Add a destination folder on each physical backup drive.</li>
+<li>Choose Standard verification and start.</li>
+<li>Wait until both copying and verification have finished. A copying progress bar reaching 100% does not necessarily mean the backups have been read back.</li>
+<li>Inspect the final result and report for each destination. Resolve any warning or failed transfer before moving the media.</li>
+</ol>
+<p>Standard mode records a SHA-256 digest based on the source read and checks each destination by reading its data back. This is stronger evidence than matching filenames or file sizes, though it cannot prove a source card was healthy or that storage will never fail later.</p>
+<h2 id="what-if-a-drive-disconnects">What if a drive disconnects?</h2>
+<p>Keep the source card. Reconnect the original destinations and review the interrupted transfer in History. A retry can examine existing files and reuse copies that match; conflicting files should be preserved, not silently overwritten.</p>
+<p>If you cannot establish what a partial copy contains, start again in fresh destination folders. A file with its original name can still be incomplete.</p>
+<h2 id="before-the-card-goes-back-to-camera">Before the card goes back to camera</h2>
+<p>Check that the entire card was covered and every required backup passed verification. A selected-folder result only covers the chosen files. Quick mode compares sizes only and does not authorize erasing a card. Follow the production's retention and clearance policy, and maintain the required independent copies. Ideally, separate the drives physically rather than sending both home in the same bag.</p>
+<p>BitMatch exports PDF, CSV, JSON and ASC MHL records. Keep the report with the media, along with any notes the editor needs. A report records what was checked; simply exporting it does not perform another verification.</p>
+<h2 id="a-card-handoff-checklist">A card handoff checklist</h2>
+<p>Before releasing the card, record:</p>
+<ul>
+<li>Project, date, camera and roll ID.</li>
+<li>Source scope: whole card, not a selected clip folder.</li>
+<li>Names and paths of each independent backup drive.</li>
+<li>Verification mode, final result for each drive, and any exclusions or warnings.</li>
+<li>Report location, operator initials and who received the drives.</li>
+</ul>
+<p>Do not release a card simply because you can play one clip. Playback is a useful spot check, not an integrity check of the entire card. If a production requires a third or geographically separate copy, make that copy before clearance.</p>
+<p>For exact controls and recovery steps, see the <a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">BitMatch user guide</a>.</p>
+      </div>
+    </article>
+    <aside class="related" aria-labelledby="related-title">
+      <h2 id="related-title">More field guides</h2>
+      <ul><li><a href="free-hedge-shotput-pro-alternative.html">Choosing camera-card offload software</a></li><li><a href="back-up-camera-footage-ipad.html">How to back up camera footage with an iPad instead of a laptop</a></li><li><a href="what-is-asc-mhl.html">What is ASC MHL? A filmmaker&#x27;s guide to media hash lists</a></li><li><a href="sha256-vs-file-size-verification.html">SHA-256 vs file-size verification for camera backups</a></li></ul>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <a class="back" href="../"><img src="../assets/icon.png?v=032" alt="" width="32" height="32"> BitMatch</a>
+    <nav aria-label="Resources"><a href="../">Website</a><a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">User guide</a><a href="https://github.com/BitmatchApp/Bitmatch/issues">Report an issue</a></nav>
+    <a href="https://mcerisano.com/">Built by Mike Cerisano</a>
+  </footer>
+</body>
+</html>

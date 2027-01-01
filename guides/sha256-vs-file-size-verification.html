@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA-256 vs file-size verification for camera backups | BitMatch</title>
+  <meta name="description" content="Find out why file-size matching is not the same as verified media, how SHA-256 readback checks work, and what different verification levels can and cannot prove.">
+  <link rel="canonical" href="https://bitmatchapp.github.io/guides/sha256-vs-file-size-verification.html">
+  <link rel="icon" href="../assets/favicon.png?v=032">
+  <link rel="apple-touch-icon" href="../assets/icon.png?v=032">
+  <meta name="theme-color" content="#040c18">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SHA-256 vs file-size verification for camera backups">
+  <meta property="og:description" content="Find out why file-size matching is not the same as verified media, how SHA-256 readback checks work, and what different verification levels can and cannot prove.">
+  <meta property="og:url" content="https://bitmatchapp.github.io/guides/sha256-vs-file-size-verification.html">
+  <meta property="og:image" content="https://bitmatchapp.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=032a">
+  <link rel="stylesheet" href="guides.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SHA-256 vs file-size verification for camera backups", "description": "Find out why file-size matching is not the same as verified media, how SHA-256 readback checks work, and what different verification levels can and cannot prove.", "url": "https://bitmatchapp.github.io/guides/sha256-vs-file-size-verification.html", "author": {"@type": "Person", "name": "Mike Cerisano", "url": "https://mcerisano.com/"}, "datePublished": "2027-01-01", "dateModified": "2027-01-01"}</script>
+</head>
+<body class="field-guides">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="../" aria-label="BitMatch home"><img src="../assets/icon.png?v=032" width="54" height="54" alt="">BitMatch</a>
+    <nav aria-label="Site navigation"><a href="../">Home</a><a href="./">Field guides</a></nav>
+  </header>
+  <main id="main" class="reading">
+    <p class="breadcrumb"><a href="./">Field guides</a> / SHA-256 vs file-size verification for camera backups</p>
+    <article>
+      <header class="article-heading">
+        <h1>SHA-256 vs file-size verification for camera backups</h1>
+        <p class="byline">By <a href="https://mcerisano.com/">Mike Cerisano</a> · <time datetime="2027-01-01">January 1, 2027</time></p>
+      </header>
+      <div class="article-body">
+<p>Imagine copying a 10 GB clip to a drive. The destination file appears, its size matches the original, and you can open the folder. Is it safe to assume the copy is identical?</p>
+<p>Not on that evidence alone. Two files can contain different bytes while having the same size. Checking only sizes can catch some incomplete copies, but it cannot establish that every recorded byte matches.</p>
+<h2 id="file-size-checks">File-size checks</h2>
+<p>A size check compares how much data appears to be in each file. It is a useful basic signal and can catch a truncated transfer. It usually requires far less work than reading every byte back from storage. But changing even a large section of a file without changing its length can leave the check satisfied.</p>
+<p>For camera media, a same-sized corrupted frame or damaged metadata might be far more important than the file's apparent length.</p>
+<h2 id="what-sha-256-adds">What SHA-256 adds</h2>
+<p>SHA-256 calculates a fixed-length digest from input data. Two equal files produce the same digest, and changes to the input are expected to change the digest. Comparing a digest calculated from the source with one calculated from the actual bytes read back from the destination provides stronger evidence that the copy matched at the time of the check.</p>
+<p>The distinction between hashing data during copying and reading the destination back matters. Recording a hash of bytes sent to a drive does not by itself check which bytes can later be read from the drive.</p>
+<p>Reading the destination adds work. The time required depends on the source, destination, connection, file sizes and implementation. Avoid assuming a fixed percentage slowdown or relying on a benchmark made with hardware different from yours.</p>
+<h2 id="try-it-yourself-on-a-mac">Try it yourself on a Mac</h2>
+<p>On expendable media, open Terminal and run the built-in SHA-256 command against a source file and its copy. Replace these example paths with your own; keep the quotes around paths containing spaces.</p>
+<pre class="sh"><code>shasum -a 256 &quot;/Volumes/CARD/A001/clip.mov&quot;
+shasum -a 256 &quot;/Volumes/BACKUP/A001/clip.mov&quot;</code></pre>
+<p>Compare the first 64 hexadecimal characters of each output line. Matching digests are strong evidence that these two reads returned the same file contents. A different digest means the contents differ. The command only reads the files; it does not modify or repair them.</p>
+<p>This checks just one file on one destination. It does not establish that every card file is present, check your second backup, or authorize erasure. For a whole card, use a process that tracks every file and every required destination.</p>
+<h2 id="bitmatchs-four-verification-modes">BitMatch's four verification modes</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
+<thead>
+<tr class="header">
+<th scope="col">Mode</th>
+<th scope="col">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quick</td>
+<td>Checks file sizes only. Does not authorize erasing a card.</td>
+</tr>
+<tr class="even">
+<td>Standard</td>
+<td>SHA-256 verification of destination contents against the source read, plus a limited source re-read sample on eligible new files.</td>
+</tr>
+<tr class="odd">
+<td>Thorough</td>
+<td>Also performs a separate source read using SHA-256 and MD5 to detect differences during transfer.</td>
+</tr>
+<tr class="even">
+<td>Paranoid</td>
+<td>Adds a byte-by-byte comparison with the source alongside SHA-256.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These descriptions follow the <a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">current BitMatch guide</a>; consult it for the exact behavior of new versus reused files and current release details.</p>
+<p>Standard is a practical starting point for many workflows. Higher levels can help reveal source read inconsistencies, but they do not guarantee that every possible source fault will be detected.</p>
+<h2 id="what-a-passing-checksum-does-not-prove">What a passing checksum does not prove</h2>
+<p>A match is evidence for the bytes obtained and checked during the transfer. If the source consistently returns incorrect bytes, a copy of those bytes can still match. A drive may also develop a fault after the check.</p>
+<p>It is possible for every selected file to match while other important folders on the card were never selected. That is why verification and coverage are separate questions.</p>
+<p>For critical media, use independent copies, inspect the final result, follow retention policies and recheck media when needed. A green progress indicator is not a prediction of future drive health.</p>
+      </div>
+    </article>
+    <aside class="related" aria-labelledby="related-title">
+      <h2 id="related-title">More field guides</h2>
+      <ul><li><a href="verify-camera-card-backups-macos.html">How to back up and verify camera cards on a Mac</a></li><li><a href="free-hedge-shotput-pro-alternative.html">Choosing camera-card offload software</a></li><li><a href="back-up-camera-footage-ipad.html">How to back up camera footage with an iPad instead of a laptop</a></li><li><a href="what-is-asc-mhl.html">What is ASC MHL? A filmmaker&#x27;s guide to media hash lists</a></li></ul>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <a class="back" href="../"><img src="../assets/icon.png?v=032" alt="" width="32" height="32"> BitMatch</a>
+    <nav aria-label="Resources"><a href="../">Website</a><a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">User guide</a><a href="https://github.com/BitmatchApp/Bitmatch/issues">Report an issue</a></nav>
+    <a href="https://mcerisano.com/">Built by Mike Cerisano</a>
+  </footer>
+</body>
+</html>
