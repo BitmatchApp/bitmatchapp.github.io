@@ -2,10 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bitmatchapp.github.io/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://bitmatchapp.github.io/iphone-ipad/</loc>
     <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://bitmatchapp.github.io/guides/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://bitmatchapp.github.io/guides/verify-camera-card-backups-macos.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://bitmatchapp.github.io/guides/free-hedge-shotput-pro-alternative.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://bitmatchapp.github.io/guides/back-up-camera-footage-ipad.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://bitmatchapp.github.io/guides/what-is-asc-mhl.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://bitmatchapp.github.io/guides/sha256-vs-file-size-verification.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
