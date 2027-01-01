@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is ASC MHL? A filmmaker&#x27;s guide to media hash lists | BitMatch</title>
+  <meta name="description" content="Understand how ASC Media Hash Lists record file integrity across production and post, what the records can prove, and how to carry them with your footage.">
+  <link rel="canonical" href="https://bitmatchapp.github.io/guides/what-is-asc-mhl.html">
+  <link rel="icon" href="../assets/favicon.png?v=032">
+  <link rel="apple-touch-icon" href="../assets/icon.png?v=032">
+  <meta name="theme-color" content="#040c18">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What is ASC MHL? A filmmaker&#x27;s guide to media hash lists">
+  <meta property="og:description" content="Understand how ASC Media Hash Lists record file integrity across production and post, what the records can prove, and how to carry them with your footage.">
+  <meta property="og:url" content="https://bitmatchapp.github.io/guides/what-is-asc-mhl.html">
+  <meta property="og:image" content="https://bitmatchapp.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=032a">
+  <link rel="stylesheet" href="guides.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is ASC MHL? A filmmaker's guide to media hash lists", "description": "Understand how ASC Media Hash Lists record file integrity across production and post, what the records can prove, and how to carry them with your footage.", "url": "https://bitmatchapp.github.io/guides/what-is-asc-mhl.html", "author": {"@type": "Person", "name": "Mike Cerisano", "url": "https://mcerisano.com/"}, "datePublished": "2027-01-01", "dateModified": "2027-01-01"}</script>
+</head>
+<body class="field-guides">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="../" aria-label="BitMatch home"><img src="../assets/icon.png?v=032" width="54" height="54" alt="">BitMatch</a>
+    <nav aria-label="Site navigation"><a href="../">Home</a><a href="./">Field guides</a></nav>
+  </header>
+  <main id="main" class="reading">
+    <p class="breadcrumb"><a href="./">Field guides</a> / What is ASC MHL? A filmmaker&#x27;s guide to media hash lists</p>
+    <article>
+      <header class="article-heading">
+        <h1>What is ASC MHL? A filmmaker&#x27;s guide to media hash lists</h1>
+        <p class="byline">By <a href="https://mcerisano.com/">Mike Cerisano</a> · <time datetime="2027-01-01">January 1, 2027</time></p>
+      </header>
+      <div class="article-body">
+<p>As footage moves from a camera card to a shuttle drive, an editor, a post facility and eventually an archive, it becomes harder to know exactly which version of a file you are looking at. The filename may be the same even if the contents are not.</p>
+<p>The ASC Media Hash List (ASC MHL) is a specification designed to help track the integrity of media as copies move through the production and post-production workflow. The <a href="https://theasc.com/mitc/asc-media-hash-list/">American Society of Cinematographers' documentation</a> and <a href="https://github.com/ascmitc/mhl-specification">specification repository</a> provide the technical details.</p>
+<h2 id="what-a-hash-list-records">What a hash list records</h2>
+<p>A checksum or hash is a compact fingerprint calculated from file data. When the same hash method is applied to two identical files, the results should agree. A mismatch means the inputs differ.</p>
+<p>ASC MHL defines a structured way to represent file hashes alongside relevant metadata and organize records as media moves through different destinations. Its reference implementation and specification provide a common format rather than requiring every application to invent its own way of documenting transfers.</p>
+<p>A hash list is a record, not another copy of the footage. Keep it with the corresponding media, and preserve your actual independent backups.</p>
+<h2 id="how-it-fits-into-a-real-workflow">How it fits into a real workflow</h2>
+<p>Think of a camera card being copied to a working SSD and a backup drive. The offload software verifies the files and produces records that accompany those copies. At the next handoff, a compatible tool can use the recorded information to check the files against expected hashes and document subsequent work according to the workflow.</p>
+<p>If something changes, the hashes can help reveal the discrepancy. They cannot reconstruct a missing file, guarantee a failed disk can be recovered, or prove what the camera originally wrote. A hash record can also be replaced by someone with write access, so its origin and handling matter.</p>
+<h2 id="using-asc-mhl-with-bitmatch">Using ASC MHL with BitMatch</h2>
+<p>BitMatch provides ASC MHL output in addition to PDF, CSV and JSON reports. Set up a verified offload (ASC MHL is enabled by default for verified copies), and preserve the generated record alongside its backup. Review the complete transfer result rather than inferring success from the presence of an MHL file.</p>
+<p>A human-readable PDF report can be useful for a producer or editor. A structured manifest is useful for tools and subsequent integrity checks. They are complementary, not interchangeable.</p>
+<p>BitMatch also provides a separate History-based check for recorded backup files when the original card is no longer available. A match only covers the recorded files and says nothing about omitted files or the condition of the original card.</p>
+<h2 id="at-the-receiving-end">At the receiving end</h2>
+<ol type="1">
+<li>Keep the inventory and the media folder structure together. Don't edit a manifest to make a failed check disappear.</li>
+<li>Ask which manifest version and hash algorithms the receiving facility expects.</li>
+<li>In a compatible verification tool, select the folder containing the media and its saved inventory, then run a new check.</li>
+<li>In BitMatch, open <strong>Check</strong>, select the folder, and use <strong>Its saved checksums</strong> if supported records are found. Review missing files, changed files and unsupported records. A mismatch is a reason to investigate, not to delete or regenerate the evidence.</li>
+<li>If a backup fails, compare against a known good independent copy and document the discrepancy.</li>
+</ol>
+<p>BitMatch checks recorded digests and supported inventory-chain records; it does not verify directory hashes, recorded renames or chain of custody. See <a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/validation/ascmhl/SUPPORTED_WORKFLOW.md">BitMatch's supported ASC MHL workflow</a> for its exact scope.</p>
+<h2 id="a-note-about-compatibility">A note about compatibility</h2>
+<p>ASC MHL is not identical to every older MHL or vendor-specific checksum format. If your post facility specifies a version, algorithm or delivery structure, confirm that your software and configuration meet that requirement. Do not assume an application is formally certified just because it can export a manifest.</p>
+<p>To learn more, read the <a href="https://github.com/ascmitc/mhl-specification">ASC MHL specification</a> and explore the <a href="https://ascmitc.github.io/mhl/">reference implementation</a>.</p>
+      </div>
+    </article>
+    <aside class="related" aria-labelledby="related-title">
+      <h2 id="related-title">More field guides</h2>
+      <ul><li><a href="verify-camera-card-backups-macos.html">How to back up and verify camera cards on a Mac</a></li><li><a href="free-hedge-shotput-pro-alternative.html">Choosing camera-card offload software</a></li><li><a href="back-up-camera-footage-ipad.html">How to back up camera footage with an iPad instead of a laptop</a></li><li><a href="sha256-vs-file-size-verification.html">SHA-256 vs file-size verification for camera backups</a></li></ul>
+    </aside>
+  </main>
+  <footer class="wrap">
+    <a class="back" href="../"><img src="../assets/icon.png?v=032" alt="" width="32" height="32"> BitMatch</a>
+    <nav aria-label="Resources"><a href="../">Website</a><a href="https://github.com/BitmatchApp/Bitmatch/blob/main/docs/GUIDE.md">User guide</a><a href="https://github.com/BitmatchApp/Bitmatch/issues">Report an issue</a></nav>
+    <a href="https://mcerisano.com/">Built by Mike Cerisano</a>
+  </footer>
+</body>
+</html>
